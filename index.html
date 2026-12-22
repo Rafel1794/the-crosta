@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Crosta · Pizzaria artesanal com forno a lenha</title>
+<meta name="description" content="Pizza artesanal com forno a lenha. Peça pra receber em casa, retire no balcão ou reserve uma mesa pra dividir uma grande com a galera.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@800&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   DIREÇÃO APROVADA EM VARIÁVEIS
+   Layout preliminar: as áreas marcadas como "Área de foto"
+   saem na entrega final, substituídas pelas imagens aprovadas.
+   ========================================================= */
+:root{
+  /* Cores */
+  --papel:#F4EBE1;        /* fundo principal */
+  --kraft:#E6DFD3;        /* superfície das áreas de foto do cardápio */
+  --terra:#5E2416;        /* fundo da reserva */
+  --carvao:#1A1A1A;       /* tinta e fundo escuro */
+  --crosta:#E34A24;       /* marca e rabisco */
+  --acao:#CB3406;         /* botão e bloco laranja */
+  --acao-sobre:#A32601;   /* botão ao passar o mouse */
+  --acao-pressa:#7E1C01;  /* botão pressionado */
+  --erro:#B42318;
+  --erro-claro:#FFCBBF;  /* erro sobre fundo escuro */
+  --branco:#FFFFFF;
+  --ok:#3F7D3A;
+
+  /* Três tons de texto */
+  --tinta:var(--carvao);
+  --apoio:#544A41;
+  --fio:rgba(26,26,26,.18);
+  --fio-claro:rgba(244,235,225,.24);
+
+  --foco:#2F6690;
+
+  /* Famílias */
+  --fonte-titulo:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --fonte-texto:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+
+  /* Escala tipográfica: 6 papéis */
+  --t-gigante:clamp(3.25rem, 1.4rem + 7.4vw, 8rem);   /* 52 a 128px, só na abertura */
+  --t-titulo:clamp(2.25rem, 1.5rem + 3vw, 4rem);      /* 36 a 64px, títulos de seção */
+  --t-subtitulo:1.5rem;                                 /* 24px, item, cartão, passo */
+  --t-abertura:1.25rem;                                 /* 20px, parágrafo que abre a seção */
+  --t-corpo:1rem;                                       /* 16px */
+  --t-rotulo:.875rem;                                   /* 14px, caixa alta */
+
+  /* Pesos: 400 texto, 700 destaque no texto, 800 títulos e rótulos */
+  --p-texto:400; --p-forte:700; --p-titulo:800;
+
+  /* Escala de espaço, base 4 */
+  --e1:4px; --e2:8px; --e3:12px; --e4:16px; --e5:24px; --e6:32px; --e7:48px; --e8:64px; --e9:96px;
+  --secao:clamp(4rem, 2rem + 8vw, 9rem);  /* respiro entre seções */
+  --margem:clamp(16px, 5vw, 80px);
+  --largura:1440px;
+  --cabeca:88px;          /* espaço ocupado pelo menu flutuante */
+  --barra:64px;           /* altura da pílula do menu */
+
+  /* Formas */
+  --raio-botao:8px; --raio:12px; --raio-janela:16px;
+  --sombra:0 24px 64px -24px rgba(94,36,22,.35);
+  --sombra-leve:0 16px 40px -24px rgba(94,36,22,.45);
+  --redondo:999px;
+
+  /* Movimento */
+  --curva:cubic-bezier(.22,1,.36,1);
+  --rapido:140ms; --estado:240ms; --abre:400ms; --entra:700ms;
+
+  /* Camadas */
+  --z-cabecalho:10; --z-aviso:30;
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--fonte-texto);font-size:var(--t-corpo);font-weight:var(--p-texto);line-height:1.6}
+::selection{background:var(--crosta);color:var(--branco)}
+img,svg{display:block;max-width:100%}
+h1,h2,h3,h4,p,ul,ol,figure,blockquote,dl,dd,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+[hidden]{display:none!important}
+.so-leitor{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+:focus-visible{outline:3px solid var(--foco);outline-offset:2px;border-radius:4px}
+.escuro :focus-visible,.laranja :focus-visible,.abertura-secao :focus-visible,.cabecalho.sobre :focus-visible,.rodape :focus-visible{outline-color:var(--papel)}
+
+.pular{position:absolute;left:var(--e4);top:-100px;z-index:var(--z-aviso);background:var(--carvao);color:var(--papel);padding:var(--e3) var(--e4);border-radius:var(--raio-botao);font-family:var(--fonte-titulo);font-weight:var(--p-titulo);font-size:var(--t-rotulo);text-transform:uppercase;letter-spacing:.08em;text-decoration:none}
+.pular:focus{top:var(--e4)}
+
+.dentro{width:100%;max-width:var(--largura);margin:0 auto;padding:0 var(--margem)}
+section{scroll-margin-top:var(--cabeca)}
+
+/* ---------- Papéis de texto ---------- */
+.gigante{font-family:var(--fonte-titulo);font-weight:var(--p-titulo);font-size:var(--t-gigante);line-height:1.06;letter-spacing:-.035em;text-wrap:balance;margin-left:-.04em}
+.titulo{font-family:var(--fonte-titulo);font-weight:var(--p-titulo);font-size:var(--t-titulo);line-height:1.02;letter-spacing:-.03em;text-wrap:balance;margin-left:-.03em}
+.subtitulo{font-family:var(--fonte-titulo);font-weight:var(--p-titulo);font-size:var(--t-subtitulo);line-height:1.2;letter-spacing:-.02em}
+.abertura{font-size:var(--t-abertura);line-height:1.5;text-wrap:pretty;max-width:36em}
+.corpo{font-size:var(--t-corpo);line-height:1.6;text-wrap:pretty;max-width:40em}
+.rotulo{font-family:var(--fonte-titulo);font-weight:var(--p-titulo);font-size:var(--t-rotulo);line-height:1.3;letter-spacing:.08em;text-transform:uppercase}
+.apoio{color:var(--apoio)}
+.preco{font-weight:var(--p-forte);font-variant-numeric:tabular-nums}
+
+/* ---------- Botões e links ---------- */
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:var(--e2);min-height:52px;padding:0 var(--e5);border:0;border-radius:var(--raio-botao);background:var(--acao);color:var(--branco);font-family:var(--fonte-titulo);font-weight:var(--p-titulo);font-size:var(--t-rotulo);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:background-color var(--estado) var(--curva),transform var(--rapido) var(--curva)}
+.botao:active{transform:scale(.97);background:var(--acao-pressa)}
+.botao[disabled]{opacity:.45;cursor:not-allowed}
+.botao--largo{width:100%}
+.botao--claro{background:var(--papel);color:var(--carvao)}
+.link{display:inline-flex;align-items:center;min-height:44px;font-family:var(--fonte-titulo);font-weight:var(--p-titulo);font-size:var(--t-rotulo);letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;transition:text-decoration-color var(--estado) var(--curva)}
+@media (hover:hover){
+  .botao:hover{background:var(--acao-sobre)}
+  .botao--claro:hover{background:var(--branco)}
+  .link:hover{text-decoration-color:var(--crosta)}
+}
+
+/* ---------- Rabisco à mão ---------- */
+.rabisco path{fill:none;stroke:var(--crosta);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.js .desenha path{stroke-dasharray:var(--comp,600);stroke-dashoffset:var(--comp,600)}
+.js .desenha.vivo path{animation:desenhar 900ms var(--curva) forwards}
+.js .desenha.vivo path:nth-child(2){animation-delay:300ms}
+.js .desenha.vivo path:nth-child(3){animation-delay:500ms}
+@keyframes desenhar{to{stroke-dashoffset:0}}
+.nota{display:inline-block;font-family:var(--fonte-titulo);font-weight:var(--p-titulo);font-size:var(--t-rotulo);letter-spacing:.06em;text-transform:uppercase;color:var(--branco);background:var(--acao);padding:var(--e1) var(--e3);border-radius:4px;transform:rotate(-4deg)}
+
+/* ---------- Áreas de foto (só no layout preliminar) ---------- */
+.reserva-foto{position:relative;overflow:hidden;background:var(--kraft);border-radius:var(--raio)}
+.reserva-foto__rotulo{position:absolute;left:var(--e4);bottom:var(--e4);right:var(--e4);display:grid;gap:var(--e1);color:var(--apoio)}
+.reserva-foto__rotulo .rotulo{color:var(--tinta)}
+.reserva-foto__rotulo .corpo{font-size:var(--t-corpo);line-height:1.45}
+.reserva-foto::before{content:"";position:absolute;inset:var(--e3);border:1px dashed rgba(84,74,65,.35);border-radius:calc(var(--raio) - 4px);pointer-events:none}
+
+/* =========================================================
+   CABEÇALHO
+   ========================================================= */
+.cabecalho{position:fixed;inset:var(--e4) 0 auto;z-index:var(--z-cabecalho);color:var(--papel);pointer-events:none}
+/* Menu flutuante: pílula escura translúcida com desfoque */
+.cabecalho .dentro{position:relative;display:flex;align-items:center;gap:var(--e6);width:calc(100% - 2 * var(--margem));max-width:calc(var(--largura) - 2 * var(--margem));height:var(--barra);padding:0 var(--e2) 0 var(--e6);border:1px solid rgba(244,235,225,.2);border-radius:var(--redondo);background:rgba(26,26,26,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:var(--sombra-leve);pointer-events:auto;transition:background-color var(--abre) var(--curva),border-color var(--abre) var(--curva),box-shadow var(--abre) var(--curva),-webkit-backdrop-filter var(--abre) var(--curva),backdrop-filter var(--abre) var(--curva)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.cabecalho .dentro{background:rgba(26,26,26,.95)}}
+/* No topo da página a pílula some: o menu fica solto sobre a abertura e a pílula só aparece ao descer */
+.cabecalho.sobre .dentro{background:transparent;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.cabecalho :focus-visible{outline-color:var(--papel)}
+.cabecalho .botao{min-height:48px;border-radius:var(--redondo)}
+.cabecalho .carrinho-botao{border-radius:50%;border-color:rgba(244,235,225,.4)}
+.marca{display:flex;align-items:center;min-height:44px;color:inherit}
+.marca svg{height:30px;width:auto}
+.cabecalho .marca{color:var(--papel)}
+.cabecalho nav{margin-left:auto}
+.menu{display:flex;gap:var(--e5)}
+.menu a{position:relative;display:inline-flex;align-items:center;min-height:44px;font-family:var(--fonte-titulo);font-weight:var(--p-titulo);font-size:var(--t-rotulo);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.menu a::after{content:"";position:absolute;left:0;right:0;bottom:10px;height:2px;background:var(--crosta);transform:scaleX(0);transform-origin:left;transition:transform var(--estado) var(--curva)}
+@media (hover:hover){.menu a:hover::after{transform:scaleX(1)}}
+.acoes-topo{display:flex;align-items:center;gap:var(--e3)}
+.carrinho-botao{position:relative;display:inline-grid;place-items:center;width:48px;height:48px;border:1px solid currentColor;border-radius:var(--raio-botao);background:transparent;color:inherit;transition:transform var(--rapido) var(--curva)}
+.carrinho-botao:active{transform:scale(.97)}
+.carrinho-botao svg{width:22px;height:22px}
+.carrinho-botao .conta{position:absolute;top:-8px;right:-8px;min-width:24px;height:24px;padding:0 var(--e1);border-radius:12px;background:var(--acao);color:var(--branco);font-size:var(--t-rotulo);font-weight:var(--p-forte);line-height:24px;text-align:center;font-variant-numeric:tabular-nums}
+.carrinho-botao .conta.pulsa{animation:pulsa 320ms var(--curva)}
+@keyframes pulsa{50%{transform:scale(1.25)}}
+.menu-botao{display:none}
+
+@media (max-width:900px){
+  .cabecalho .dentro{padding:0 var(--e2) 0 var(--e5);gap:var(--e3)}
+  .menu{display:none;position:absolute;top:calc(100% + var(--e2));left:0;right:0;flex-direction:column;gap:0;padding:var(--e2) var(--e5) var(--e4);border-radius:var(--raio);background:var(--papel);color:var(--tinta);box-shadow:var(--sombra)}
+  .menu :focus-visible{outline-color:var(--foco)}
+  .menu.aberto{display:flex}
+  .menu a{min-height:52px;border-bottom:1px solid var(--fio)}
+  .cabecalho nav{margin-left:0}
+  .menu-botao{display:inline-flex;align-items:center;min-height:48px;padding:0 var(--e3);margin-left:auto;border:1px solid currentColor;border-radius:var(--raio-botao);background:transparent;color:inherit;font-family:var(--fonte-titulo);font-weight:var(--p-titulo);font-size:var(--t-rotulo);letter-spacing:.08em;text-transform:uppercase}
+  .acoes-topo .botao{display:none}
+}
+
+/* =========================================================
+   ABERTURA
+   ========================================================= */
+.abertura-secao{--raio-dobra:40px;--giro:112px;--folga:14px;--canto:24px;--dobra-l:calc(var(--giro) + 2 * var(--folga));--dobra-a:calc(var(--dobra-l) / 2 + 10px);position:relative;z-index:1;min-height:calc(100dvh + var(--e8));display:flex;background:var(--carvao);color:var(--papel);border-radius:0 0 var(--raio-dobra) var(--raio-dobra)}
+.abertura-secao .foto-palco{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+/* A voltinha que desce no meio: fundo redondo que acompanha o círculo, cantos côncavos ligando à borda */
+.dobra{position:absolute;left:50%;top:calc(100% - 1px);width:var(--dobra-l);height:var(--dobra-a);transform:translateX(-50%);background:var(--carvao);border-radius:0 0 calc(var(--dobra-l) / 2) calc(var(--dobra-l) / 2)}
+.dobra::before,.dobra::after{content:"";position:absolute;top:0;width:var(--canto);height:var(--canto)}
+.dobra::before{right:calc(100% - 1px);background:radial-gradient(circle at 0 100%,transparent calc(var(--canto) - .5px),var(--carvao) var(--canto))}
+.dobra::after{left:calc(100% - 1px);background:radial-gradient(circle at 100% 100%,transparent calc(var(--canto) - .5px),var(--carvao) var(--canto))}
+/* O círculo da marca, inteiro dentro da parte preta e no mesmo centro da curva */
+.giro{position:absolute;left:50%;top:calc(var(--dobra-a) - var(--dobra-l) / 2 - var(--giro) / 2);display:grid;place-items:center;width:var(--giro);height:var(--giro);border-radius:50%;background:var(--carvao);color:var(--papel);box-shadow:0 0 0 1px var(--fio-claro);transform:translateX(-50%);transition:transform var(--estado) var(--curva)}
+.giro__texto{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.giro__texto text{fill:currentColor;font-family:var(--fonte-titulo);font-weight:var(--p-titulo);font-size:11px;letter-spacing:.06em}
+.js .giro__texto{animation:girar-selo 18s linear infinite}
+@keyframes girar-selo{to{transform:rotate(360deg)}}
+.giro__chama{width:30%;height:auto;color:var(--crosta)}
+.giro:active{transform:translateX(-50%) scale(.97)}
+@media (hover:hover){.giro:hover{transform:translateX(-50%) scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.js .giro__texto{animation:none}}
+@media (max-width:700px){.abertura-secao{--raio-dobra:24px;--giro:92px;--folga:12px;--canto:20px}}
+.secao.secao--apos-dobra{padding-top:calc(var(--secao) + 80px)} /* altura que a voltinha desce */
+@media (max-width:700px){.secao.secao--apos-dobra{padding-top:calc(var(--secao) + 68px)}}
+.abertura-secao .foto-palco::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,26,26,.55) 0%,rgba(26,26,26,0) 55%)} /* véu para o texto sobre a foto */
+.abertura-secao .foto-palco .reserva-foto{position:absolute;inset:0;border-radius:0;background:var(--carvao)}
+.abertura-secao .reserva-foto::before{inset:var(--e5);top:96px;border-color:rgba(244,235,225,.22)}
+.abertura-secao .reserva-foto__rotulo{left:auto;right:calc(var(--margem));bottom:var(--e6);max-width:360px;color:rgba(244,235,225,.78);text-align:right}
+.abertura-secao .reserva-foto__rotulo .rotulo{color:var(--papel)}
+.abertura-secao .dentro{position:relative;display:flex;flex-direction:column;justify-content:flex-start;padding-top:calc(var(--cabeca) + var(--e9));padding-bottom:var(--e9)}
+.abertura-texto{display:grid;gap:var(--e5);max-width:1100px}
+.linha-topo{display:flex;align-items:center;gap:var(--e3)}
+.linha-topo::before{content:"";width:24px;height:3px;background:var(--crosta)}
+.abertura-texto .gigante{color:var(--papel)}
+.abertura-texto .abertura{color:rgba(244,235,225,.88);max-width:30em}
+.abertura-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e5);margin-top:var(--e2)}
+.abertura-acoes{gap:var(--e4)}
+/* Botão principal da abertura: pílula com o ícone num círculo. Pizza parada; ao passar o mouse ou focar, gira e vira a moto de entrega */
+.pedido{--bola:52px;display:inline-flex;align-items:center;gap:var(--e4);min-height:64px;padding:6px 6px 6px var(--e6);border-radius:var(--redondo);background:var(--acao);color:var(--branco);font-family:var(--fonte-titulo);font-weight:var(--p-titulo);font-size:var(--t-rotulo);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:background-color var(--estado) var(--curva),transform var(--rapido) var(--curva)}
+.pedido:active{transform:scale(.97);background:var(--acao-pressa)}
+.pedido__bola{position:relative;display:grid;place-items:center;flex:none;width:var(--bola);height:var(--bola);border-radius:50%;background:var(--carvao);overflow:hidden}
+.pedido__bola > svg{position:absolute;inset:0;margin:auto;width:34px;height:34px;transition:transform 420ms var(--curva),opacity 260ms var(--curva)}
+.ic-pizza .fatia{fill:var(--papel)}
+.ic-pizza .borda{fill:none;stroke:#E8B27A;stroke-width:4;stroke-linecap:round}
+.ic-pizza .calabresa{fill:var(--crosta)}
+.ic-moto{opacity:0;transform:rotate(-200deg) scale(.3)}
+.ic-moto .traco{fill:none;stroke:var(--papel);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ic-moto .roda{fill:none;stroke:var(--papel);stroke-width:3;stroke-linecap:round;transform-box:fill-box;transform-origin:center}
+.ic-moto .roda path{stroke-width:1.5}
+.ic-moto .bag{fill:var(--crosta)}
+.ic-moto .bag-marca{color:var(--carvao)}
+.ic-moto .vento{fill:none;stroke:var(--papel);stroke-width:2;stroke-linecap:round;opacity:0}
+.pedido:hover .ic-pizza,.pedido:focus-visible .ic-pizza{opacity:0;transform:rotate(200deg) scale(.3)}
+.pedido:hover .ic-moto,.pedido:focus-visible .ic-moto{opacity:1;transform:none;transition-delay:120ms}
+.pedido:hover .ic-moto .corpo-moto,.pedido:focus-visible .ic-moto .corpo-moto{animation:moto-pula 360ms linear 500ms infinite}
+.pedido:hover .ic-moto .roda,.pedido:focus-visible .ic-moto .roda{animation:roda-gira 420ms linear 500ms infinite}
+.pedido:hover .ic-moto .vento,.pedido:focus-visible .ic-moto .vento{animation:vento-passa 520ms linear 500ms infinite}
+.pedido:hover .ic-moto .vento:nth-of-type(2),.pedido:focus-visible .ic-moto .vento:nth-of-type(2){animation-delay:760ms}
+@keyframes moto-pula{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+@keyframes roda-gira{to{transform:rotate(360deg)}}
+@keyframes vento-passa{0%{opacity:0;transform:translateX(8px)}30%{opacity:1}100%{opacity:0;transform:translateX(-8px)}}
+@media (hover:hover){.pedido:hover{background:var(--acao-sobre)}}
+@media (prefers-reduced-motion:reduce){
+  .pedido__bola > svg{transition:opacity 200ms linear}
+  .ic-moto,.pedido:hover .ic-pizza,.pedido:focus-visible .ic-pizza{transform:none}
+  .pedido:hover .ic-moto *,.pedido:focus-visible .ic-moto *{animation:none!important}
+  .pedido:hover .ic-moto .vento,.pedido:focus-visible .ic-moto .vento{opacity:1}
+}
+/* Reserva: mesma pílula, só com contorno, sem fundo */
+.contorno{display:inline-flex;align-items:center;justify-content:center;min-height:64px;padding:0 var(--e6);border:2px solid var(--papel);border-radius:var(--redondo);background:transparent;color:var(--papel);font-family:var(--fonte-titulo);font-weight:var(--p-titulo);font-size:var(--t-rotulo);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:border-color var(--estado) var(--curva),color var(--estado) var(--curva),transform var(--rapido) var(--curva)}
+.contorno:active{transform:scale(.97)}
+@media (hover:hover){.contorno:hover{border-color:var(--crosta);color:var(--branco)}}
+@media (max-width:420px){.pedido,.contorno{width:100%}.pedido{justify-content:space-between}}
+.sublinhado{position:relative;display:inline-block}
+.sublinhado svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.28em;overflow:visible}
+.sublinhado svg path{stroke-width:5}
+.anotacao{position:absolute;left:54%;top:56%;width:min(26vw,340px);pointer-events:none}
+.anotacao svg{width:100%;height:auto;overflow:visible}
+.anotacao .nota{position:absolute;right:-12%;top:-14%}
+@media (max-width:900px){
+  .abertura-secao .dentro{padding-bottom:320px}
+  .anotacao{left:46%;top:auto;bottom:176px;width:42vw;max-width:220px}
+  .anotacao .nota{right:-2%;top:-20%}
+  .abertura-secao .reserva-foto__rotulo{left:var(--margem);right:var(--margem);bottom:var(--e5);max-width:none;text-align:left}
+  .abertura-secao .dentro{padding-top:calc(var(--cabeca) + var(--e7))}
+}
+
+/* =========================================================
+   CARDÁPIO
+   ========================================================= */
+.secao{padding:var(--secao) 0}
+.cabeca-secao{display:grid;gap:var(--e5);margin-bottom:var(--e7)}
+.cabeca-secao--duas{grid-template-columns:7fr 5fr;align-items:end;gap:var(--e6) var(--e8)}
+@media (max-width:900px){.cabeca-secao--duas{grid-template-columns:1fr}}
+.abas{display:flex;gap:var(--e4);margin:0 calc(var(--margem) * -1) var(--e7);padding:var(--e1) var(--margem);overflow-x:auto;scrollbar-width:none}
+.abas::-webkit-scrollbar{display:none}
+.aba{flex:none;display:grid;justify-items:center;gap:var(--e3);width:132px;padding:var(--e2) 0;border:0;background:transparent;color:var(--tinta);transition:transform var(--rapido) var(--curva)}
+.aba__foto{display:grid;place-items:center;width:112px;height:112px;border-radius:50%;background:var(--branco);box-shadow:var(--sombra-leve),0 0 0 3px transparent;transition:box-shadow var(--estado) var(--curva),transform var(--estado) var(--curva)}
+.aba__reserva{display:grid;place-items:center;width:88px;height:88px;padding:var(--e2);border-radius:50%;background:var(--kraft);border:1px dashed rgba(84,74,65,.35);color:var(--apoio);font-size:11px;line-height:1.25;text-align:center}
+.aba__nome{font-weight:var(--p-forte);font-size:var(--t-corpo);line-height:1.3;text-align:center}
+.aba[aria-selected="true"] .aba__foto{box-shadow:var(--sombra-leve),0 0 0 3px var(--acao)}
+.aba[aria-selected="true"] .aba__nome{color:var(--acao-sobre)}
+.aba:active{transform:scale(.97)}
+.aba:focus-visible{outline:none}
+.aba:focus-visible .aba__foto{outline:3px solid var(--foco);outline-offset:6px}
+@media (max-width:700px){.aba{width:96px}.aba__foto{width:84px;height:84px}.aba__reserva{width:66px;height:66px;font-size:9px}}
+@media (hover:hover){.aba:not([aria-selected="true"]):hover .aba__foto{transform:translateY(-2px)}}
+.cardapio-blocos{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--e8)}
+.painel{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--e8);min-width:0}
+.js .painel:not([hidden]){animation:entrar var(--entra) var(--curva)}
+.carrossel{min-width:0}
+.carrossel__topo{display:flex;align-items:center;justify-content:space-between;gap:var(--e4);margin-bottom:var(--e4)}
+.carrossel__titulo{display:flex;align-items:center;gap:var(--e3)}
+.carrossel__titulo::before{content:"";width:24px;height:3px;background:var(--crosta)}
+.carrossel__setas{display:flex;gap:var(--e2)}
+.carrossel__seta{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--fio);border-radius:50%;background:var(--branco);color:var(--tinta);transition:border-color var(--estado) var(--curva),transform var(--rapido) var(--curva),opacity var(--estado) var(--curva)}
+.carrossel__seta svg{width:20px;height:20px}
+.carrossel__seta:active{transform:scale(.97)}
+.carrossel__seta[disabled]{opacity:.4;cursor:not-allowed}
+@media (hover:hover){.carrossel__seta:not([disabled]):hover{border-color:var(--carvao)}}
+/* Mostra cards inteiros e o último pela metade, para indicar que há mais ao lado */
+.carrossel{--vistos:3.5}
+.carrossel__trilho{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--vistos) - .5) * var(--e5)) / var(--vistos));gap:var(--e5);padding:var(--e2) 0 var(--e6);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+.carrossel__trilho::-webkit-scrollbar{display:none}
+.carrossel__trilho>li{scroll-snap-align:start}
+@media (max-width:1100px){.carrossel{--vistos:2.5}}
+@media (max-width:700px){.carrossel{--vistos:1.35}.pizza .reserva-foto__rotulo .corpo{display:none}}
+.pizza{display:grid;grid-template-rows:auto 1fr auto;gap:var(--e4);min-width:0;padding:var(--e3) var(--e3) var(--e5);background:var(--branco);border-radius:var(--raio-janela);box-shadow:var(--sombra-leve)}
+.pizza__info,.passo,.balao,.campo-grupo{min-width:0;overflow-wrap:break-word}
+.pizza__foto{position:relative}
+.pizza .reserva-foto{aspect-ratio:5/4}
+.selo{position:absolute;top:var(--e3);left:var(--e3);z-index:1;padding:var(--e1) var(--e3);border-radius:var(--redondo);background:var(--acao);color:var(--branco)}
+.favorito{position:absolute;top:var(--e2);right:var(--e2);z-index:1;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--tinta);transition:transform var(--rapido) var(--curva)}
+.favorito svg{width:28px;height:28px}
+.favorito path{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;transition:fill var(--estado) var(--curva),stroke var(--estado) var(--curva)}
+.favorito[aria-pressed="true"] path{fill:var(--crosta);stroke:var(--crosta)}
+.favorito:active{transform:scale(.97)}
+.js .favorito.bate{animation:bater 320ms var(--curva)}
+@keyframes bater{50%{transform:scale(1.18)}}
+.pizza__info{display:grid;align-content:start;gap:var(--e2);padding:0 var(--e2)}
+.pizza__pe{display:flex;align-items:end;justify-content:space-between;gap:var(--e4);padding:0 var(--e2)}
+.pizza__pe .apoio{display:block}
+.pizza__preco{display:block;font-family:var(--fonte-titulo);font-weight:var(--p-titulo);font-size:var(--t-subtitulo);line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.adicionar{display:grid;place-items:center;flex:none;width:56px;height:56px;border:0;border-radius:50%;background:var(--acao);color:var(--branco);transition:background-color var(--estado) var(--curva),transform var(--rapido) var(--curva)}
+.adicionar svg{width:24px;height:24px}
+.adicionar:active{transform:scale(.97);background:var(--acao-pressa)}
+@media (hover:hover){
+  .adicionar:hover{background:var(--acao-sobre)}
+  .favorito:hover{transform:scale(1.05)}
+}
+.pizza.some{display:none}
+@media (max-width:600px){
+  .pizza .reserva-foto{aspect-ratio:16/10}
+}
+.js .pizza.entra{animation:entrar var(--entra) var(--curva) both;animation-delay:calc(var(--i,0) * 50ms)}
+@keyframes entrar{from{opacity:0;transform:translateY(16px)}}
+/* Entrada dos cards ao descer a página: aparecem com fade, subindo um pouco, um depois do outro */
+.js .revela{opacity:0;transform:translateY(24px)}
+.revela-pronto .revela{transition:opacity 700ms var(--curva),transform 700ms var(--curva);transition-delay:calc(var(--n,0) * 90ms)}
+.js .revela.visto{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .revela{opacity:1;transform:none;transition:none}}
+.titulo .marca-forno{position:relative;display:inline-block}
+.titulo .marca-forno svg{position:absolute;left:-3%;bottom:-.1em;width:106%;height:.3em;overflow:visible}
+
+/* =========================================================
+   COMO FUNCIONA (bloco laranja)
+   ========================================================= */
+.laranja{background:var(--acao);color:var(--branco)}
+#como-funciona{position:relative;overflow:hidden;border-radius:40px}
+#como-funciona > .dentro{position:relative;z-index:1}
+/* Área da foto de fundo do bloco laranja: fica por trás dos ícones e do texto */
+.fundo-foto{position:absolute;inset:0;z-index:0;pointer-events:none}
+.fundo-foto::before{content:"";position:absolute;inset:var(--e4);border:1px dashed rgba(255,255,255,.45);border-radius:28px}
+.fundo-foto .reserva-foto__rotulo{left:auto;right:calc(var(--margem));bottom:auto;top:50%;transform:translateY(-50%);max-width:300px;text-align:right;color:rgba(255,255,255,.85)}
+.fundo-foto .reserva-foto__rotulo .rotulo{color:var(--branco)}
+@media (max-width:700px){#como-funciona{border-radius:24px}.fundo-foto::before{border-radius:16px}.fundo-foto .reserva-foto__rotulo{left:var(--margem);text-align:left;top:auto;transform:none;bottom:var(--e5)}}
+.passos{--icone:120px;position:relative;margin-top:var(--e8);max-width:940px} /* passos juntos à esquerda, a direita fica livre para a foto */
+.passos-lista{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr);gap:var(--e5)}
+.passos-lista>li:nth-child(3) p{max-width:20em} /* título em uma linha, texto em duas */
+.passo{position:relative;display:grid;gap:var(--e3);align-content:start}
+.passo__num{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--papel);color:var(--acao);font-family:var(--fonte-titulo);font-weight:var(--p-titulo);font-size:var(--t-subtitulo);margin-bottom:var(--e3)}
+.passo p{font-size:var(--t-abertura);line-height:1.45;max-width:13em}
+
+/* Ícones: começam, animam e param (uma vez, ao entrar na tela) */
+.passo__icone{display:block;width:calc(var(--icone) * 1.25);height:var(--icone);overflow:hidden;color:var(--papel)}
+.passo__icone .cheio{fill:currentColor}
+.passo__icone .vazado{fill:var(--acao)}
+.passo__icone .traco{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.passo__icone .traco-vazado{fill:none;stroke:var(--acao);stroke-linecap:round;stroke-linejoin:round}
+.passo__icone *{transform-box:fill-box;transform-origin:center}
+.js .passos:not(.vivo) .passo__icone{opacity:0}
+.js .passos.vivo .passo__icone{animation:acender 1ms linear var(--d) both} /* cada ícone fica todo apagado até a vez dele */
+@keyframes acender{from{opacity:0}to{opacity:1}}
+.passos-lista>li:nth-child(1){--d:0ms}
+.passos-lista>li:nth-child(2){--d:1500ms}
+.passos-lista>li:nth-child(3){--d:3350ms}
+/* 1. pizza se monta */
+.js .passos.vivo .pz-base{animation:surgir 450ms var(--curva) var(--d) both}
+.js .passos.vivo .pz-top{animation:pingar 320ms var(--curva) both;animation-delay:calc(var(--d) + 300ms + var(--i) * 90ms)}
+.js .passos.vivo .pz-fatia{animation:fatia 500ms var(--curva) both;animation-delay:calc(var(--d) + 700ms)}
+.js .passos.vivo .pz-pa{animation:entrar-dir 500ms var(--curva) both;animation-delay:calc(var(--d) + 900ms)}
+/* 2. relógio liga, gira e para */
+.js .passos.vivo .rl-aro{stroke-dasharray:210;animation:desenhar-aro 600ms var(--curva) var(--d) both}
+.js .passos.vivo .rl-ponteiro{transform-origin:50% 100%;animation:girar 1100ms var(--curva) both;animation-delay:calc(var(--d) + 300ms)}
+.js .passos.vivo .rl-texto{animation:surgir 300ms var(--curva) both;animation-delay:calc(var(--d) + 1200ms)}
+.js .passos.vivo .rl-linha{animation:sumir-linha 1400ms var(--curva) both;animation-delay:var(--d)}
+.js .passos.vivo .rl-carrinho{animation:entrar-dir 450ms var(--curva) both;animation-delay:calc(var(--d) + 1100ms)}
+.js .passos.vivo .rl-check{stroke-dasharray:24;animation:desenhar-check 300ms var(--curva) both;animation-delay:calc(var(--d) + 1450ms)}
+/* 3. moto chega e para */
+.js .passos.vivo .mt-moto{animation:chegar 1100ms var(--curva) var(--d) both}
+.js .passos.vivo .mt-roda{animation:rodar 1100ms var(--curva) var(--d) both}
+.js .passos.vivo .mt-vento{animation:vento 1300ms var(--curva) var(--d) both}
+@keyframes surgir{from{opacity:0;transform:scale(.6)}}
+@keyframes pingar{from{opacity:0;transform:scale(0)}}
+@keyframes fatia{from{transform:translate(-6px,6px)}}
+@keyframes entrar-dir{from{opacity:0;transform:translateX(14px)}}
+@keyframes desenhar-aro{from{stroke-dashoffset:210}to{stroke-dashoffset:0}}
+@keyframes girar{from{transform:rotate(-360deg)}to{transform:rotate(0)}}
+@keyframes desenhar-check{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+@keyframes chegar{from{transform:translateX(-120%)}to{transform:translateX(0)}}
+@keyframes rodar{from{transform:rotate(-720deg)}to{transform:rotate(0)}}
+@keyframes vento{0%{opacity:0}30%{opacity:1}100%{opacity:.35}}
+@keyframes sumir-linha{0%{opacity:0}30%{opacity:1}100%{opacity:.35}}
+.passos .rabisco{position:absolute;left:32px;right:calc(42.86% - 54px);top:calc(var(--icone) + var(--e3) + 8px);height:48px;width:auto;pointer-events:none}
+.passos .rabisco path{stroke:var(--papel);stroke-width:3}
+@media (max-width:900px){
+  .passos-lista{grid-template-columns:1fr;gap:var(--e7)}
+  .passos .rabisco{display:none}
+}
+
+/* =========================================================
+   A CASA
+   ========================================================= */
+/* Bento: foto grande, combo do dia, promoção da semana e um banner largo para o sabor novo. Texto sempre sobre a foto */
+.casa-cabeca{max-width:820px;margin-bottom:var(--e7)}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(300px,auto);gap:var(--e4)}
+.bento > *{border-radius:var(--raio-janela);overflow:hidden}
+.bento .reserva-foto{border-radius:var(--raio-janela)}
+.bento__a{grid-column:1/8;grid-row:1/3}
+.bento__combo{grid-column:8/13;grid-row:1}
+.bento__promo{grid-column:8/13;grid-row:2}
+.bento__novo{grid-column:1/13;grid-row:3;min-height:400px}
+.bento__pilar{position:relative;display:flex;align-items:flex-end;min-height:300px;color:var(--papel)}
+.bento__pilar .reserva-foto{position:absolute;inset:0;border-radius:0}
+.bento__pilar .reserva-foto__rotulo{top:var(--e5);bottom:auto;left:auto;right:var(--e5);text-align:right}
+.bento__pilar::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(26,26,26,.92) 0%,rgba(26,26,26,.65) 45%,rgba(26,26,26,0) 80%);pointer-events:none} /* véu para o texto sobre a foto */
+.bento__novo::after{background:linear-gradient(90deg,rgba(26,26,26,.92) 0%,rgba(26,26,26,.7) 40%,rgba(26,26,26,0) 72%)}
+.bento__novo{align-items:center}
+.bento__texto{position:relative;z-index:1;display:grid;justify-items:start;gap:var(--e2);width:100%;padding:var(--e6)}
+.bento__novo .bento__texto{max-width:560px;gap:var(--e3)}
+.bento__texto .corpo{color:rgba(244,235,225,.88);max-width:30em}
+.bento__selo{display:inline-block;padding:var(--e1) var(--e3);border-radius:var(--redondo);background:var(--acao);color:var(--branco);font-family:var(--fonte-titulo);font-weight:var(--p-titulo);font-size:var(--t-rotulo);letter-spacing:.08em;text-transform:uppercase}
+.bento__pe{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--e3);width:100%;margin-top:var(--e2)}
+.bento__novo .bento__pe{justify-content:flex-start;gap:var(--e5)}
+.bento__preco{display:grid;line-height:1.2}
+.bento__preco b{font-family:var(--fonte-titulo);font-weight:var(--p-titulo);font-size:var(--t-subtitulo);font-variant-numeric:tabular-nums}
+.bento__preco s{color:rgba(244,235,225,.75);font-variant-numeric:tabular-nums}
+.bento .botao{min-height:48px;border-radius:var(--redondo)}
+.bento :focus-visible{outline-color:var(--papel)}
+@media (max-width:900px){
+  .bento{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
+  .bento > *{grid-column:1;grid-row:auto}
+  .bento__a{aspect-ratio:4/3}
+  .bento__pilar{min-height:360px}
+  .bento__novo{min-height:540px;align-items:flex-end}
+  .bento__pilar .reserva-foto__rotulo .corpo{display:none}
+  .bento__novo::after{background:linear-gradient(0deg,rgba(26,26,26,.92) 0%,rgba(26,26,26,.7) 50%,rgba(26,26,26,0) 85%)}
+  .bento__texto{padding:var(--e5)}
+}
+
+
+.feed{margin-top:var(--e9)}
+.feed__cabeca{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:var(--e4);margin-bottom:var(--e5)}
+.feed__cabeca .subtitulo span{color:var(--crosta)}
+.feed__janela{overflow:hidden;margin:0 calc(var(--margem) * -1)}
+.feed__trilho{display:flex;gap:var(--e5);width:max-content;padding:var(--e2) var(--margem) var(--e6)}
+.js .feed__trilho.corre{animation:correr 48s linear infinite}
+.js .longe .feed__trilho.corre,.js .longe .giro__texto{animation-play-state:paused} /* fora da tela não gasta processamento */
+@keyframes correr{to{transform:translateX(-50%)}}
+.post{flex:none;width:clamp(240px,22vw,320px);background:var(--branco);border-radius:var(--raio);box-shadow:var(--sombra-leve);overflow:hidden}
+.post .reserva-foto{aspect-ratio:1/1;border-radius:0}
+.post__acoes{display:flex;align-items:center;gap:var(--e4);padding:var(--e3) var(--e4)}
+.post__acoes svg{width:24px;height:24px;fill:none;stroke:var(--tinta);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.post__acoes .curtido{fill:var(--crosta);stroke:var(--crosta)}
+.post__acoes .salvar{margin-left:auto}
+@media (prefers-reduced-motion:reduce){
+  .js .feed__trilho.corre{animation:none}
+  .feed__janela{overflow-x:auto}
+}
+
+/* =========================================================
+   AVALIAÇÕES
+   ========================================================= */
+.secao--colada{padding-top:0}
+.baloes{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--e6) var(--e5);align-items:start}
+.balao{display:grid;gap:var(--e4)}
+.balao blockquote{position:relative;padding:var(--e5);border:1px solid var(--fio);border-radius:var(--raio);background:var(--papel)}
+.balao blockquote::after{content:"";position:absolute;left:28px;bottom:-9px;width:16px;height:16px;background:var(--papel);border-right:1px solid var(--fio);border-bottom:1px solid var(--fio);transform:rotate(45deg)}
+.estrelas{display:flex;gap:var(--e1);margin-bottom:var(--e3)}
+.estrelas svg{width:20px;height:20px;fill:var(--crosta)}
+.balao figcaption{display:flex;align-items:center;gap:var(--e3);padding-left:var(--e5)}
+.balao .inicial{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--carvao);color:var(--papel);font-family:var(--fonte-titulo);font-weight:var(--p-titulo);font-size:var(--t-rotulo)}
+.balao:nth-child(1){grid-column:span 2}
+.balao:nth-child(1) blockquote p{font-size:var(--t-abertura);line-height:1.5}
+.balao:nth-child(2){margin-top:var(--e8)}
+.balao:nth-child(3){margin-left:var(--e7)}
+.balao:nth-child(4){margin-top:calc(var(--e8) * -1)}
+.balao:nth-child(5){margin-top:var(--e5)}
+@media (max-width:900px){
+  .baloes{grid-template-columns:1fr}
+  .balao:nth-child(n){grid-column:auto;margin:0}
+  .balao:nth-child(even){margin-left:var(--e6)}
+}
+
+/* =========================================================
+   PERGUNTAS
+   ========================================================= */
+.perguntas-grade{display:grid;grid-template-columns:5fr 7fr;gap:var(--e8)}
+@media (max-width:900px){.perguntas-grade{grid-template-columns:1fr;gap:var(--e5)}}
+.faq{border-top:1px solid var(--fio)}
+.faq details{border-bottom:1px solid var(--fio)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:var(--e4);min-height:72px;padding:var(--e4) 0;cursor:pointer;list-style:none;font-family:var(--fonte-titulo);font-weight:var(--p-titulo);font-size:var(--t-subtitulo);line-height:1.2;letter-spacing:-.02em}
+.faq summary::-webkit-details-marker{display:none}
+.faq .mais{position:relative;flex:none;width:20px;height:20px}
+.faq .mais::before,.faq .mais::after{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--crosta);transition:transform var(--estado) var(--curva)}
+.faq .mais::after{transform:rotate(90deg)}
+.faq details[open] .mais::after{transform:rotate(0)}
+.faq .resposta{padding:0 0 var(--e5);color:var(--apoio)}
+@media (hover:hover){.faq summary:hover{color:var(--acao)}}
+
+/* =========================================================
+   RESERVAS (fundo terra)
+   ========================================================= */
+.escuro{background:var(--terra);color:var(--papel)}
+.escuro .apoio{color:rgba(244,235,225,.8)}
+.escuro .link{color:var(--papel)}
+.reserva-grade{display:grid;gap:var(--e7)}
+.reserva-intro{display:grid;grid-template-columns:7fr 5fr;gap:var(--e5) var(--e8);align-items:end}
+.reserva-intro .titulo{grid-row:span 2;align-self:start}
+@media (max-width:900px){.reserva-intro{grid-template-columns:1fr}.reserva-intro .titulo{grid-row:auto}}
+.reserva-intro .abertura{color:rgba(244,235,225,.88)}
+.legenda-cal{display:grid;gap:var(--e2);margin-top:var(--e3)}
+.legenda-cal li{display:flex;align-items:center;gap:var(--e3)}
+.legenda-cal i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-style:normal;font-size:var(--t-rotulo);font-weight:var(--p-forte)}
+.legenda-cal .l-livre{border:1px solid var(--fio-claro)}
+.legenda-cal .l-lotado{text-decoration:line-through;text-decoration-color:var(--crosta);text-decoration-thickness:2px;opacity:.7}
+.legenda-cal .l-fechado{opacity:.4}
+.cartao-reserva{background:rgba(26,26,26,.22);border:1px solid var(--fio-claro);border-radius:var(--raio);padding:clamp(16px,3vw,48px)}
+.form-reserva{display:grid;grid-template-columns:7fr 5fr;gap:var(--e6) var(--e7)}
+@media (max-width:760px){.form-reserva{grid-template-columns:1fr}}
+.cal__topo{display:flex;align-items:center;justify-content:space-between;gap:var(--e3);margin-bottom:var(--e4)}
+.cal__nav{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--fio-claro);border-radius:var(--raio-botao);background:transparent;color:var(--papel);transition:transform var(--rapido) var(--curva)}
+.cal__nav:active{transform:scale(.97)}
+.cal__nav[disabled]{opacity:.35;cursor:not-allowed}
+.cal__nav svg{width:18px;height:18px}
+.cal__grade{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--e1);text-align:center}
+.cal__sem{padding:var(--e2) 0;color:rgba(244,235,225,.8)}
+.dia{position:relative;display:grid;place-items:center;width:100%;max-width:56px;margin:0 auto;aspect-ratio:1/1;border:0;border-radius:50%;background:transparent;color:var(--papel);font-weight:var(--p-forte);font-variant-numeric:tabular-nums;transition:background-color var(--estado) var(--curva),transform var(--rapido) var(--curva)}
+.dia:active{transform:scale(.97)}
+.dia[disabled]{cursor:not-allowed}
+.dia.fechado,.dia.passado{opacity:.4;font-weight:var(--p-texto)}
+.dia.lotado{opacity:.7;text-decoration:line-through;text-decoration-color:var(--crosta);text-decoration-thickness:2px}
+.dia.vazio{visibility:hidden}
+@media (hover:hover){.dia:not([disabled]):hover{background:rgba(244,235,225,.1)}}
+.dia svg{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);overflow:visible;pointer-events:none}
+.dia svg path{stroke-width:2.5}
+.campo-grupo{display:grid;gap:var(--e5);align-content:start}
+.campo{display:grid;gap:var(--e2)}
+.campo>label,.campo>legend,.campo .rotulo-campo{font-family:var(--fonte-titulo);font-weight:var(--p-titulo);font-size:var(--t-rotulo);letter-spacing:.08em;text-transform:uppercase}
+.entrada{width:100%;min-height:52px;padding:0 var(--e4);border:1px solid var(--fio);border-radius:var(--raio-botao);background:var(--branco);color:var(--carvao);transition:border-color var(--estado) var(--curva)}
+.entrada:focus-visible{border-color:var(--foco)}
+.escuro .entrada{border-color:transparent}
+.entrada[aria-invalid="true"]{border-color:var(--erro);box-shadow:0 0 0 1px var(--erro)}
+.erro-msg{color:var(--erro);font-weight:var(--p-forte)}
+.escuro .erro-msg{color:var(--erro-claro)}
+.horarios{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--e2)}
+@media (max-width:420px){.horarios{grid-template-columns:repeat(3,1fr)}}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:grid;place-items:center;min-height:44px;border:1px solid var(--fio-claro);border-radius:var(--raio-botao);font-weight:var(--p-forte);font-variant-numeric:tabular-nums;transition:background-color var(--estado) var(--curva),color var(--estado) var(--curva)}
+.chip input:checked+span{background:var(--papel);color:var(--terra);border-color:var(--papel)}
+.chip input:focus-visible+span{outline:3px solid var(--papel);outline-offset:2px}
+.chip input:disabled+span{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+@media (hover:hover){.chip input:not(:disabled):not(:checked):hover+span{border-color:var(--papel)}}
+.contador{display:inline-flex;align-items:center;gap:var(--e2)}
+.contador button{display:grid;place-items:center;width:48px;height:48px;border:1px solid currentColor;border-radius:var(--raio-botao);background:transparent;color:inherit;font-size:var(--t-subtitulo);line-height:1;transition:transform var(--rapido) var(--curva)}
+.contador button:active{transform:scale(.97)}
+.contador button[disabled]{opacity:.4;cursor:not-allowed}
+.contador output{min-width:48px;text-align:center;font-family:var(--fonte-titulo);font-weight:var(--p-titulo);font-size:var(--t-subtitulo);font-variant-numeric:tabular-nums}
+.dica{color:rgba(244,235,225,.8)}
+.form-reserva .botao{grid-column:1/-1}
+
+/* Espera e confirmação */
+.espera{display:grid;justify-items:center;gap:var(--e5);padding:var(--e8) 0;text-align:center}
+.chama{width:56px;height:auto;color:var(--crosta)}
+.chama{transform-origin:50% 100%}
+.js .chama.acesa{animation:chama 900ms ease-in-out infinite alternate}
+@keyframes chama{from{transform:scale(1,1)}to{transform:scale(.94,1.08)}}
+.confirmado{display:grid;gap:var(--e5);padding:var(--e6) 0}
+.gaveta .confirmado .titulo{font-size:2.25rem}
+
+/* =========================================================
+   RODAPÉ
+   ========================================================= */
+.rodape{position:relative;overflow:hidden;background:var(--carvao);color:var(--papel);padding:var(--e9) 0 var(--e6)}
+.rodape .chama-gigante{position:absolute;right:-14vw;bottom:-14vw;width:36vw;color:var(--crosta);opacity:.9;pointer-events:none}
+.rodape-grade{position:relative;display:grid;grid-template-columns:4fr 3fr 3fr 2fr;gap:var(--e7)}
+.rodape .marca svg{height:56px;color:var(--papel)}
+.rodape dl{display:grid;gap:var(--e5)}
+.rodape dt{margin-bottom:var(--e1);color:rgba(244,235,225,.8)}
+.rodape .link{color:var(--papel)}
+.rodape-base{position:relative;max-width:none;margin-top:var(--e9);padding-top:var(--e5);border-top:1px solid var(--fio-claro);color:rgba(244,235,225,.8)}
+@media (max-width:900px){
+  .rodape-grade{grid-template-columns:1fr}
+  .rodape .chama-gigante{width:48vw;right:-20vw;bottom:-18vw}
+  .rodape-base{padding-right:30vw}
+}
+
+/* =========================================================
+   JANELAS: tamanho e carrinho
+   ========================================================= */
+dialog{padding:0;border:0;color:var(--tinta);background:var(--papel)}
+dialog::backdrop{background:rgba(26,26,26,.55)}
+.janela{width:min(560px,calc(100% - 32px));max-height:calc(100dvh - 32px);border-radius:var(--raio-janela);box-shadow:var(--sombra)}
+.janela[open]{animation:janela var(--abre) var(--curva)}
+@keyframes janela{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.janela__corpo{display:grid;gap:var(--e5);padding:var(--e6)}
+.janela__topo{display:flex;align-items:start;justify-content:space-between;gap:var(--e4)}
+.fechar{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid var(--fio);border-radius:var(--raio-botao);background:transparent;transition:transform var(--rapido) var(--curva)}
+.fechar:active{transform:scale(.97)}
+.fechar svg{width:18px;height:18px}
+.opcoes{display:grid;gap:var(--e2)}
+.opcao{position:relative;display:flex;align-items:center;justify-content:space-between;gap:var(--e4);min-height:56px;padding:var(--e3) var(--e4);border:1px solid var(--fio);border-radius:var(--raio-botao);cursor:pointer;transition:border-color var(--estado) var(--curva),background-color var(--estado) var(--curva)}
+.opcao input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opcao:has(input:checked){border-color:var(--carvao);background:var(--branco);box-shadow:inset 0 0 0 1px var(--carvao)}
+.opcao:has(input:focus-visible){outline:3px solid var(--foco);outline-offset:2px}
+.opcao b{font-weight:var(--p-forte)}
+.opcao .apoio{display:block}
+.opcoes--lado{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.janela__pe{display:flex;align-items:center;justify-content:space-between;gap:var(--e4);flex-wrap:wrap}
+.contador--claro button{border-color:var(--fio)}
+
+.gaveta{margin:0 0 0 auto;width:min(480px,100%);height:100dvh;max-height:100dvh;border-radius:var(--raio-janela) 0 0 var(--raio-janela);box-shadow:var(--sombra)}
+.gaveta[open]{animation:gaveta var(--abre) var(--curva)}
+@keyframes gaveta{from{transform:translateX(40px);opacity:0}}
+.gaveta__dentro{display:flex;flex-direction:column;height:100%}
+.gaveta__topo{display:flex;align-items:center;justify-content:space-between;gap:var(--e4);padding:var(--e5) var(--e6);border-bottom:1px solid var(--fio)}
+.gaveta__meio{flex:1;overflow:auto;padding:var(--e5) var(--e6)}
+.gaveta__pe{display:grid;gap:var(--e4);padding:var(--e5) var(--e6);border-top:1px solid var(--fio);background:var(--papel)}
+.item{display:grid;grid-template-columns:1fr auto;gap:var(--e2) var(--e4);padding:var(--e4) 0;border-bottom:1px solid var(--fio)}
+.item__acoes{display:flex;align-items:center;gap:var(--e4);grid-column:1/-1}
+.item .contador button{width:40px;height:40px;font-size:var(--t-abertura)}
+.item .contador output{min-width:32px;font-size:var(--t-corpo)}
+.item .contador{gap:var(--e1)}
+.remover{min-height:44px;border:0;background:none;padding:0;color:var(--apoio);text-decoration:underline;text-underline-offset:4px}
+.vazio{display:grid;gap:var(--e4);justify-items:start;padding:var(--e6) 0}
+.total{display:flex;justify-content:space-between;gap:var(--e4)}
+.total--grande{font-family:var(--fonte-titulo);font-weight:var(--p-titulo);font-size:var(--t-subtitulo)}
+.resumo{display:grid;gap:var(--e2);padding:var(--e4);border:1px solid var(--fio);border-radius:var(--raio)}
+.form-pedido{display:grid;gap:var(--e5)}
+.form-pedido fieldset{display:grid;gap:var(--e3)}
+.duas-col{display:grid;grid-template-columns:1fr 1fr;gap:var(--e3)}
+.status{display:grid;gap:0;margin:var(--e2) 0}
+.status li{position:relative;display:flex;align-items:center;gap:var(--e4);min-height:56px;color:var(--apoio)}
+.status li::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--fio);background:var(--papel);z-index:1}
+.status li:not(:last-child)::after{content:"";position:absolute;left:9px;top:38px;height:36px;width:2px;background:var(--fio)}
+.status li.feito{color:var(--tinta)}
+.status li.feito::before{border-color:var(--ok);background:var(--ok)}
+.status li.agora{color:var(--tinta);font-weight:var(--p-forte)}
+.status li.agora::before{border-color:var(--crosta);background:var(--crosta);box-shadow:0 0 0 4px rgba(227,74,36,.2)}
+
+/* Aviso rápido */
+.aviso{position:fixed;left:50%;bottom:var(--e5);z-index:var(--z-aviso);display:flex;align-items:center;gap:var(--e4);padding:var(--e3) var(--e3) var(--e3) var(--e5);border-radius:var(--raio);background:var(--carvao);color:var(--papel);box-shadow:var(--sombra);transform:translate(-50%,24px);opacity:0;pointer-events:none;transition:transform var(--estado) var(--curva),opacity var(--estado) var(--curva)}
+.aviso.mostra{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.aviso .botao{min-height:44px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:200ms!important}
+  .js .desenha path{stroke-dashoffset:0}
+  .js .pizza.entra{animation:none}
+  .passo__icone,.passo__icone *{animation-delay:0s!important}
+  .js .chama.acesa{animation:brilho 1200ms ease-in-out infinite alternate!important}
+}
+@keyframes brilho{to{opacity:.55}}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- Símbolo e logo da marca, reaproveitados em toda a página -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 2048 889"><path fill="currentColor" fill-rule="evenodd" d="M256.5 703.11c-16.82-2.35-17.94-2.6-31.18-6.76-13.55-4.26-32.08-13.56-44.53-22.35-11.7-8.27-29.2-25.88-37.26-37.5-13.93-20.1-24.9-45.34-28.46-65.5-.63-3.58-1.87-9.42-2.75-13-1.23-4.98-1.59-11.53-1.55-28.01.05-19.03.36-23.08 2.69-35 8.42-43.16 22.26-71.78 47.54-98.37 8.91-9.37 18.8-17.07 32.69-25.44 18.73-11.3 30.36-16.08 50.31-20.72 10.55-2.46 13.27-2.68 33-2.7 19.76-.02 22.51.21 34 2.72 22.66 4.96 39.98 12.37 57.04 24.43 32.61 23.04 56.9 64.32 63.41 107.78 1.82 12.13 1.42 14.49-2.7 15.99-2.29.83-84.94.6-87.83-.24-.86-.26-4.6-4.94-8.31-10.42-15.08-22.3-31.99-31.96-56.42-32.23-8.93-.1-12.25.33-20.19 2.63-12.88 3.72-18.16 6.76-27.08 15.58-12.6 12.44-18.72 23.26-21.38 37.72-2.69 14.66-2.77 18.23-.63 28.95 3.21 16.06 9.01 26.44 21.02 37.56 23.14 21.42 61.25 23.69 85.79 5.11 7.1-5.39 14.12-13.61 19.92-23.38 2.67-4.48 5.76-8.67 6.86-9.31 1.42-.82 14.19-1.15 44.21-1.15 49.98 0 45.92-1.09 45.47 12.15-.16 4.74-.91 10.47-1.66 12.73-.75 2.27-1.88 6.14-2.51 8.62-3.75 14.7-16.73 42.86-25.71 55.76-14.5 20.84-34.45 39.01-53.8 49.01-12.09 6.24-27.1 11.34-39 13.24-3.85.62-9.48 1.56-12.5 2.1-10.64 1.89-25.03 1.89-38.5 0m941.76-.68c-38.43-7.43-64.89-25.32-83.85-56.68-10.75-17.78-19.19-45.92-19.36-64.5-.09-11.01-3.8-10.26 50.7-10.19 25.71.04 50.55.43 55.18.87 10.38.99 11.64 2.17 12.55 11.83.94 9.81 3.91 17.22 8.84 22.05 5.39 5.28 10.13 7.19 17.83 7.19 10.67 0 18.11-5.06 21.22-14.43 4.84-14.62-2.39-28-18.37-34.01-7.44-2.8-23.23-6.8-33.5-8.49a99 99 0 0 1-10-2.1c-1.65-.53-7.5-1.83-13-2.89-32.87-6.35-50.91-14.33-65.58-29a76 76 0 0 1-17.52-28.11c-2.28-6.46-2.71-9.6-3.16-23.2-.71-21.48 2.18-37.9 9.27-52.6 1.37-2.84 2.49-5.39 2.49-5.67s2.42-4.24 5.39-8.78c25.53-39.18 81.28-62.9 133.04-56.62 9.77 1.19 24.83 5.36 34.23 9.5 16.05 7.05 41.01 27.95 49.61 41.55 4.86 7.68 11.19 21.12 14.64 31.1 3.56 10.31 7.77 29.87 8.56 39.75.77 9.56-.44 12.2-5.99 13.15-7.35 1.26-102.93 1.21-105.29-.05-3.05-1.63-4.04-3.95-5.2-12.27-2.11-15.03-8.92-23.12-19.47-23.12-6.41 0-10.82 2.27-14.13 7.28-2.12 3.19-2.7 5.5-3.11 12.22-.59 9.55.54 14.73 4.49 20.61 6.23 9.28 17.2 13.55 38.96 15.15 12.8.94 26.74 2.63 42.14 5.1 8.25 1.32 23.18 5.62 29.97 8.62 24 10.62 39.35 31.53 44.2 60.24 2.46 14.61 2.45 19.44-.09 33.9-4.17 23.74-12.92 40.15-30.58 57.37-18.64 18.16-40.73 29.11-70.64 34.99-17.19 3.38-47.65 3.5-64.47.24m-429.02-3.38c-4-1.75-4.34-4.85-4.03-36.69.26-27.52.45-30.45 2.08-32.08 1.69-1.69 8.75-1.78 141.5-1.78 164.04-.01 159.81-.08 161.63 2.84 1.01 1.61 1.5 9.34 1.94 30.4.33 15.53.32 29.62-.02 31.31-1.24 6.21 8.78 5.79-152.84 6.42-97.12.37-148.78.23-150.26-.42m912-.63c-5.52-2.84-5.54-2.69 4.71-38.42 2.29-7.98 4.84-16.71 5.68-19.42.84-2.7 2.66-9.23 4.06-14.5s3.37-12.5 4.38-16.08c1.77-6.28 2.6-9.08 8.43-28.5 1.49-4.95 3.74-12.6 5.01-17s4.09-13.4 6.28-20c5.39-16.27 9.22-28.77 9.21-30.08 0-.6.93-4.2 2.06-8 6.63-22.29 7.9-26.71 9.93-34.42a415 415 0 0 1 4.08-14.5c1.85-5.98 3.48-12.14 6.46-24.5.87-3.57 2.44-9.43 3.51-13a227 227 0 0 0 2.85-10.5c.86-3.71 3.51-13.53 9.69-36 1.36-4.95 2.87-10.47 3.35-12.27 1.65-6.21 3.46-7.88 9.25-8.55 8.03-.94 71.68-.71 76.76.27 5.34 1.02 6.49 2.43 8.48 10.42 3.11 12.47 8.54 31.66 13.92 49.13 5.22 16.95 6.6 21.33 9.94 31.5a1414 1414 0 0 1 6.66 21c3.5 11.38 7.22 23.3 10 32a936 936 0 0 1 4.55 15c1.54 5.23 4.94 16.48 7.56 25s5.97 19.55 7.46 24.5a1098 1098 0 0 0 6.44 20.5c2.05 6.33 5.45 16.9 7.53 23.5s6.47 19.88 9.73 29.5 6.76 20.2 7.78 23.5 3.69 11.17 5.93 17.48c2.25 6.31 4.08 13.14 4.08 15.18 0 6.44-1.09 6.83-19.32 6.91-8.9.03-30.8.28-48.68.55s-36.28.19-40.9-.17c-11.7-.91-12.33-1.66-13.97-16.45a316 316 0 0 0-2.66-19c-.78-4.12-1.89-14.16-2.49-22.3-1.19-16.32-1.39-17.23-3.81-18.25-2.26-.96-19.76-1.56-24.43-.85-5.52.85-6.48 3.53-8.72 24.4-.61 5.77-1.53 12.04-2.04 13.93-.5 1.88-1.4 9.08-1.99 16-1.33 15.62-2.41 19.9-5.29 20.98-2.21.82-25.63 1.6-79.2 2.63-25.91.5-29.35.38-32.26-1.12m-1208.03-.47c-1.91-.6-3.65-1.98-4.15-3.3-.48-1.25-1.16-18.9-1.52-39.21s-1.1-44.14-1.64-52.94c-.55-8.8-1.4-39.62-1.9-68.5-2.16-125.65-3.05-168.65-3.55-170.85-.82-3.59 1.3-8.85 3.84-9.53 1.22-.33 38.61-.6 83.11-.61l80.89-.01 12.61 2.59c23.86 4.92 37.8 11.31 56.69 25.98 17.8 13.83 29.9 32.39 38.75 59.43 3.32 10.12 3.45 10.82 5.19 27.2 1.56 14.58 1.47 17.08-1.21 36.24-4.77 34.06-23.11 63.05-51.98 82.17-6.14 4.06-11.58 7.39-12.08 7.39s-1.88 1.03-3.06 2.28c-1.99 2.12-2.03 2.49-.64 5.17a83 83 0 0 0 4.97 7.72c1.9 2.65 7.82 11.24 13.14 19.08 21.06 31 24.14 35.5 28.87 42.25 12.94 18.47 14.46 20.96 14.46 23.7 0 2.14-.64 3.09-2.57 3.82-2.88 1.1-61.4 1.19-96.08.14-19.53-.59-22.39-.88-24.18-2.51-1.16-1.05-3.64-6.85-5.77-13.49a318 318 0 0 0-4.99-14.66c-.69-1.65-2.68-7.73-4.43-13.5-9.52-31.52-12.04-39.3-13.21-40.75-.56-.69-3.15-1.25-5.77-1.25s-5.21.56-5.76 1.25-1.24 9.8-1.53 20.25c-.76 27.1-2.71 57.54-3.89 60.68-.55 1.47-1.71 2.95-2.58 3.28-2.93 1.13-86.54 1.58-90.03.49m1018.8-.7c-2.84-1.42-3.64-2.51-4.23-5.75-.87-4.78-.07-37.74 1.28-52.5.52-5.77 1.86-28.61 2.97-50.74 1.12-22.13 2.23-40.81 2.47-41.5s1.14-15.66 1.98-33.26a2289 2289 0 0 1 4.5-74.5c.73-9.32.63-11.77-.48-12.9-1.18-1.2-4.81-.29-25.19 6.35a5332 5332 0 0 1-31.31 10.13c-9.66 3.06-25.38 8.29-40.42 13.46-6.55 2.25-14.04 4.35-16.64 4.65-4.37.52-4.87.35-6.58-2.27-1.75-2.66-1.86-5.8-1.86-52.7 0-48.22.06-49.93 1.94-51.3 1.65-1.21 23.26-1.45 145.5-1.62 78.96-.11 151.14-.22 160.4-.25 16.58-.05 16.87-.01 18.77 2.34 1.87 2.31 1.93 4.21 1.67 53.22-.33 59.7.62 55.15-10.94 52.41a301 301 0 0 1-18.84-5.51c-16.42-5.39-61.18-20.01-76.63-25.04-7.22-2.36-13.85-4-14.75-3.66-1.25.49-1.62 2.04-1.63 6.91-.02 7.26 1.44 31.98 3.5 59.28.79 10.45 1.92 30.25 2.52 44s1.51 29.95 2.03 36 1.42 21.35 2 34c1.19 25.74 2.21 42.36 4.08 66.17 1.44 18.35.86 23.04-3.12 25.04-1.91.96-14 1.26-51 1.27-44.19.02-48.81-.14-51.99-1.73m-668.51-98.6c-13.58-6.4-33.47-23.02-41.45-34.65-12.52-18.24-17.87-38.22-18.76-70-.47-16.96-.3-19.67 2.08-32.5 5.66-30.48 16.82-52.76 36.09-72.06 23.72-23.76 54.53-37.65 93.04-41.95 38.72-4.32 73.3.86 104.2 15.61 14.43 6.88 23.87 13.67 36.68 26.36 20.74 20.56 33.45 49.24 36.79 83.04 1.12 11.33.37 39.21-1.2 44.5a190 190 0 0 0-2.54 10.5c-4.61 21.56-18.48 44.37-34.95 57.45-14.85 11.8-27.26 17.43-30.31 13.75-1.01-1.21-.87-2.92.7-8.85 1.07-4.04 2.47-8.7 3.11-10.35 1.6-4.12 4.02-24.28 4.01-33.46-.01-16.6-4.48-34.73-11.94-48.47-4.86-8.95-10.96-17.57-12.44-17.57-1.35 0-3.57 4.5-5.69 11.5-1.51 4.98-6.23 12-9.54 14.17-3.87 2.54-5.62.08-6.5-9.16-2.82-29.54-16.01-57.91-36.29-78.04-11.91-11.82-24.93-20.47-27.28-18.12-.32.33-.94 6.4-1.37 13.48-1.49 24.48-7.75 37.16-38.44 77.79-22.33 29.55-28.21 40.99-31.71 61.7l-2.06 12.15 2.23 14.51c2.4 15.62 2.41 20.35.04 20.77-.83.14-3.75-.8-6.5-2.1m1005-40.03c1.83-1.34 1.84-1.68.11-13.25a970 970 0 0 1-3.17-23.37c-.77-6.33-2.08-14.29-2.92-17.71-.83-3.41-1.52-7.71-1.52-9.55s-.67-4.23-1.48-5.3c-1.28-1.68-1.62-1.74-2.49-.44-.55.82-1.03 3.3-1.06 5.5a55 55 0 0 1-.98 8.5c-.51 2.48-1.63 12.84-2.49 23.03-.85 10.19-1.94 20.99-2.42 24-1.36 8.56-.25 9.56 10.98 9.83 3.34.09 6.31-.41 7.44-1.24M607 544.84c12.9-2.37 26.18-8.8 31.1-15.05 11.6-14.74 11.6-33.43 0-48.72-8.16-10.76-27.96-17.07-53.55-17.07-7.97 0-10.59.34-11.56 1.51-.9 1.08-1.52 10.48-2.19 33.25-1.11 37.19-.88 45.94 1.22 47.29 1.76 1.14 26.96.27 34.98-1.21m411.81-256.92a6.4 6.4 0 0 1-3.67-4.23c-.56-1.85-1.23-34.87-1.6-78.77-.62-74.05-.6-75.63 1.32-78 1.95-2.41 2.09-2.42 23.37-2.72 20.05-.29 21.57-.18 23.84 1.66l2.43 1.96-.34 28.51c-.4 33.52-1.67 30.67 13.7 30.67 14.1 0 13.46 1.12 12.66-21.9-1.3-37.54-1.32-37.03 1.34-39.19 2.16-1.74 4.16-1.91 23.14-1.91 18.34 0 21.02.21 22.83 1.75 2.01 1.73 2.05 2.81 2.72 79.75.66 76.34.64 78.05-1.27 80.4-1.92 2.38-2.18 2.41-20.36 2.5-20.43.11-23.58-.37-24.88-3.8-.49-1.29-1.21-13.77-1.6-27.72-.38-13.96-1.11-26.17-1.61-27.13-.78-1.52-2.5-1.75-13.24-1.75-9.76 0-12.61.31-13.59 1.5-.96 1.16-1.09 7.22-.55 26.75.73 26.18.33 30.1-3.14 31.1-3.91 1.12-38.85 1.59-41.5.57m144.51.07c-4.28-1.72-4.66-4.11-3.93-24.49.37-10.49.17-44.64-.44-75.89s-.86-57.85-.54-59.11c.36-1.42 1.79-2.72 3.73-3.4 4.82-1.68 116.52-1.5 119.86.19l2.5 1.27.27 21.75c.17 13.86-.11 22.46-.79 23.72-1.31 2.45-8.18 2.68-15.55.53-2.71-.79-9.55-2.12-15.19-2.95-5.65-.83-10.7-1.78-11.23-2.1s-7.37-1.46-15.2-2.5c-10.19-1.36-14.6-1.6-15.52-.83-.88.73-1.29 4.01-1.29 10.41 0 7.88.27 9.48 1.75 10.26.96.5 8.62 1.11 17.02 1.34 12.81.35 15.54.7 17 2.16 1.53 1.54 1.7 3.7 1.43 18.94-.34 19.05-.89 21-6.26 22.07-1.75.35-8.79.64-15.63.64s-13.31.47-14.38 1.04c-1.69.9-1.93 2.16-1.93 9.98 0 8.45.12 8.97 2.25 9.48 1.24.29 5.85-.15 10.25-.98 4.4-.84 13.15-2.45 19.44-3.58s11.75-2.25 12.14-2.49 6.94-1.59 14.56-2.99l13.86-2.56 1.75 2.16c1.54 1.9 1.75 4.61 1.75 22.44 0 18.47-.17 20.49-1.91 22.64l-1.91 2.36-34.34.63c-49.95.92-81.03.87-83.52-.14m-260.02-2.24c-1.12-1.24-2.32-4.11-2.66-6.37-.95-6.3 2.65-82.91 4.44-94.46 1.5-9.7 1.63-20.6.25-21.98-1.17-1.18-9.78.73-31.33 6.95-20.26 5.85-22.32 5.55-23.37-3.39-.65-5.52.05-33.78.94-38.21.31-1.53 1.6-2.55 4.19-3.31 4.45-1.3 139.75-.97 142.41.35a6 6 0 0 1 2.41 2.5c.4.92.94 11.03 1.19 22.47.63 28.56 1.57 27.83-24.77 19.25a577 577 0 0 0-19.89-6.14c-9.35-2.56-9.4-2.44-8.63 19.59.33 9.62 1.02 23.8 1.52 31.5 1.29 19.62 2.39 65.8 1.64 68.81-1 3.98-5.04 4.69-26.61 4.69-19.14 0-19.74-.06-21.73-2.25"/></symbol>
+  <symbol id="simbolo" viewBox="0 0 1024 1262"><path fill="currentColor" fill-rule="evenodd" d="M77.59 1186.96c-11.43-1.8-17.38-7.02-20.09-17.61-1.37-5.4-1.53-16.6-1.28-91.5.31-90.67.17-88.17 5.02-95.12 2.69-3.87 8.49-6.57 16.46-7.64 10.71-1.45 868.14-.61 876.28.86 11.67 2.1 15.9 6.61 17.96 19.15 1.33 8.03 3.13 157.92 2.01 166.91-2.02 16.15-7.56 21.19-25.21 22.9-5.08.5-68.64 1.03-141.24 1.18s-143.92.37-158.5.5c-97.78.84-566.47 1.15-571.41.37M240.28 889.5c-11.4-3.15-32.82-15.84-62.21-36.83-14.41-10.3-21.96-16.61-34.67-28.96-8.94-8.68-19.38-19.48-23.21-24-16.22-19.15-34.63-50.6-44.18-75.51-2.68-6.99-5.84-15.16-7.02-18.17-2.63-6.7-6.4-23.14-8.47-36.89-.84-5.63-2.4-14.15-3.47-18.94-4.97-22.44-7.14-52.65-7.16-99.7-.01-34.89.35-38.81 6.68-73 5.97-32.25 8.47-43.73 11.1-51 1.39-3.85 5.55-15.55 9.25-26 3.69-10.45 7.76-21.01 9.03-23.46 1.27-2.46 3.77-7.87 5.55-12.04 8.75-20.44 29.51-54.58 45.31-74.5 11.57-14.59 41.88-45.05 56.2-56.48 13.41-10.69 39.76-28.09 61.49-40.59 32.64-18.77 78.48-36.99 111.5-44.3 50.16-11.11 45.35-10.29 84-14.32 19.04-1.99 26.88-2.24 68.5-2.24 44.51-.01 48.35.14 72.5 2.75 19.46 2.11 29.29 3.7 41.5 6.71 8.8 2.17 23.42 5.57 32.5 7.57 9.08 1.99 20.77 5.18 26 7.08s14.99 5.43 21.69 7.84 14.81 5.71 18 7.32a351 351 0 0 0 15.61 7.08c22.37 9.51 49.08 25.21 73.03 42.94 19.78 14.64 56.65 49.95 70.64 67.64 20.7 26.18 45.2 70.57 55.49 100.52a372 372 0 0 0 7.44 19.91c3.71 8.71 7.19 21.96 10.12 38.57 1.17 6.6 3.46 17.33 5.09 23.83 5.95 23.79 8.83 85.97 6.05 130.67-1.55 24.76-2.57 32.12-6.17 44.5a369 369 0 0 0-5.9 25c-3.31 16.66-4.25 19.81-12.97 43.5-10.26 27.86-26.68 57.21-46.19 82.56-10.06 13.08-30.85 34.7-43.73 45.47-18.98 15.88-56.07 38.97-69.06 43-17.59 5.46-26.92-.37-24.13-15.08 1.51-7.95 7.47-29.11 11.4-40.45 4.5-12.97 7.26-26.84 8.56-43 .57-7.15 2.02-19.75 3.21-28 3.25-22.4 2.99-39.21-1.04-69.5-3.61-27.05-6.93-43.59-10.81-53.79a453 453 0 0 1-5.85-16.79c-5.59-17.1-24.27-52.18-39.21-73.62-8.82-12.66-13.1-15.08-18.77-10.62-3.36 2.64-6.02 8.55-10.95 24.3-5.25 16.76-10.13 26.04-19.96 37.94-7.93 9.6-17.15 13.07-22.84 8.6-4.29-3.37-5.71-8.94-7.36-28.87-1.23-14.77-2.35-21.77-5.37-33.65a526 526 0 0 1-5.91-26c-2.28-12.06-5.3-22-12.91-42.5-15.76-42.42-45.55-89.53-77.57-122.7-21.4-22.17-45.74-42.09-64.58-52.87-10.59-6.07-15.88-7.42-19.56-5.01-5.05 3.3-5.68 6.28-6.52 30.52-.61 17.9-1.4 26.3-3.83 40.65-2.76 16.34-3.74 19.87-10.16 36.5-12.84 33.24-24.32 54.69-48.12 89.91-15.26 22.59-19.13 27.81-68.44 92.34-34.3 44.9-47.65 66.71-63.17 103.16-9.91 23.27-11.03 27.2-15.93 55.5-4.25 24.54-4.59 27.83-4.67 44.5-.07 17.22.15 19.33 5.05 48.5 6.29 37.41 6.69 40.82 5.37 45.76-1.94 7.2-6.73 9.24-15.79 6.74"/></symbol>
+</svg>
+
+<header class="cabecalho" id="cabecalho">
+  <div class="dentro">
+    <a class="marca" href="#inicio" aria-label="The Crosta, voltar ao início">
+      <svg viewBox="0 0 2048 889" aria-hidden="true"><use href="#logo"/></svg>
+    </a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav aria-label="Principal">
+      <ul class="menu" id="menu">
+        <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#como-funciona">Como funciona</a></li>
+        <li><a href="#novidades">Novidades</a></li>
+        <li><a href="#reservas">Reservas</a></li>
+      </ul>
+    </nav>
+    <div class="acoes-topo">
+      <a class="botao" href="#cardapio">Pedir agora</a>
+      <button class="carrinho-botao" type="button" id="abrir-carrinho" aria-label="Abrir carrinho, 0 itens">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.2 12.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+        <span class="conta" id="conta-carrinho" aria-hidden="true">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- ======================= ABERTURA ======================= -->
+<section class="abertura-secao" id="inicio" aria-labelledby="titulo-abertura">
+  <div class="foto-palco">
+    <div class="reserva-foto" role="img" aria-label="Área reservada para a foto da mordida com flash">
+      <div class="reserva-foto__rotulo">
+        <span class="rotulo">Área de foto · Mordida com flash</span>
+        <span class="corpo">Tela cheia: 16:9 no computador, 4:5 no celular. Rosto cortado no nariz, boné da marca, queijo puxando no centro. Lado esquerdo livre para o título.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="anotacao" aria-hidden="true">
+    <svg class="rabisco desenha" viewBox="0 0 200 120">
+      <path style="--comp:560" d="M38 70 C 30 40, 80 22, 130 26 C 176 30, 190 64, 160 86 C 128 106, 60 106, 42 84 C 34 74, 40 58, 56 48"/>
+      <path style="--comp:90" d="M168 30 C 176 18, 184 10, 194 2"/>
+      <path style="--comp:40" d="M184 3 L 194 2 L 193 13"/>
+    </svg>
+    <span class="nota">Queijo puxando</span>
+  </div>
+
+  <div class="dentro">
+    <div class="abertura-texto">
+      <p class="rotulo linha-topo">Pizzaria artesanal com forno a lenha</p>
+      <h1 class="gigante" id="titulo-abertura">Bateu a fome?<br>É só <span class="sublinhado">pedir.<svg class="rabisco desenha" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path style="--comp:320" d="M4 20 C 70 10, 160 6, 296 14"/></svg></span></h1>
+      <p class="abertura">Peça pra receber em casa, retire no balcão ou venha dividir uma grande com a galera.</p>
+      <div class="abertura-acoes">
+        <a class="pedido" href="#cardapio"><span>Fazer pedido</span><span class="pedido__bola" aria-hidden="true">
+          <svg class="ic-pizza" viewBox="0 0 48 48"><path class="fatia" d="M10 40 L21.6 8 A34 34 0 0 1 42 28.4 Z"/><path class="borda" d="M21.6 8 A34 34 0 0 1 42 28.4"/><circle class="calabresa" cx="23" cy="23" r="3.2"/><circle class="calabresa" cx="31" cy="26" r="2.8"/><circle class="calabresa" cx="19" cy="33" r="2.2"/></svg>
+          <svg class="ic-moto" viewBox="0 0 48 48"><g><path class="vento" d="M1 22 H6"/><path class="vento" d="M2 29 H7"/></g><g class="corpo-moto"><rect class="bag" x="6" y="9" width="16" height="15" rx="2.5"/><svg class="bag-marca" x="10.5" y="11.5" width="7" height="9" viewBox="0 0 1024 1262"><use href="#simbolo"/></svg><path class="traco" d="M8 31 C8 27 11 25 16 25 H24 L27 31 H33 M36 36 L32 14 M29 14 H35"/></g><g class="roda"><circle cx="13" cy="36" r="4.5"/><path d="M13 32 V40"/></g><g class="roda"><circle cx="36" cy="36" r="4.5"/><path d="M36 32 V40"/></g></svg>
+        </span></a>
+        <a class="contorno" href="#reservas">Reservar uma mesa</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="dobra">
+    <a class="giro" href="#cardapio" aria-label="Ver o cardápio">
+      <svg class="giro__texto" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="trilha-giro" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs><text><textPath href="#trilha-giro" textLength="286" lengthAdjust="spacing">THE CROSTA · FORNO A LENHA · PEDE AÍ ·</textPath></text></svg>
+      <svg class="giro__chama" viewBox="0 0 1024 1262" aria-hidden="true"><use href="#simbolo"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ======================= CARDÁPIO ======================= -->
+<section class="secao secao--apos-dobra" id="cardapio" aria-labelledby="titulo-cardapio">
+  <div class="dentro">
+    <div class="cabeca-secao cabeca-secao--duas">
+      <h2 class="titulo" id="titulo-cardapio">Escolhe a sua que a gente acende o <span class="marca-forno">forno.<svg class="rabisco desenha" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path style="--comp:320" d="M4 18 C 80 8, 170 8, 296 16"/></svg></span></h2>
+      <p class="abertura apoio">Das clássicas de sempre às doces pra fechar a noite. Broto pra matar a vontade, média pra dois, grande pra dividir com a galera.</p>
+    </div>
+
+    
+
+    <div class="abas" role="tablist" aria-label="Categorias do cardápio" hidden>
+      <button class="aba" type="button" role="tab" id="aba-pizzas" aria-controls="painel-pizzas" aria-selected="true" tabindex="0"><span class="aba__foto" aria-hidden="true"><span class="aba__reserva">Foto · 1:1<br>Pizza inteira de cima</span></span><span class="aba__nome">Pizzas</span></button>
+      <button class="aba" type="button" role="tab" id="aba-hamburgueres" aria-controls="painel-hamburgueres" aria-selected="false" tabindex="-1"><span class="aba__foto" aria-hidden="true"><span class="aba__reserva">Foto · 1:1<br>Hambúrguer de frente</span></span><span class="aba__nome">Hambúrgueres</span></button>
+      <button class="aba" type="button" role="tab" id="aba-batatas" aria-controls="painel-batatas" aria-selected="false" tabindex="-1"><span class="aba__foto" aria-hidden="true"><span class="aba__reserva">Foto · 1:1<br>Batata no papel kraft</span></span><span class="aba__nome">Batatas e combos</span></button>
+      <button class="aba" type="button" role="tab" id="aba-bebidas" aria-controls="painel-bebidas" aria-selected="false" tabindex="-1"><span class="aba__foto" aria-hidden="true"><span class="aba__reserva">Foto · 1:1<br>Lata e copo gelados</span></span><span class="aba__nome">Bebidas</span></button>
+    </div>
+    <div class="cardapio-blocos">
+      <div class="painel" role="tabpanel" id="painel-pizzas" aria-labelledby="aba-pizzas">
+        <div class="carrossel" id="salgadas">
+          <div class="carrossel__topo">
+            <h3 class="subtitulo carrossel__titulo" id="salgadas-titulo">Salgadas</h3>
+            <div class="carrossel__setas" hidden>
+              <button class="carrossel__seta" type="button" data-dir="-1" aria-label="Voltar em Salgadas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button class="carrossel__seta" type="button" data-dir="1" aria-label="Avançar em Salgadas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <ul class="carrossel__trilho" tabindex="0" aria-labelledby="salgadas-titulo">
+          <li class="pizza" data-id="marguerita" data-tipo="salgada" data-opcoes="Broto|4 fatias|32.9;Média|6 fatias|49.9;Grande|8 fatias|62.9" data-padrao="1" data-borda="1">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Salgada</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Marguerita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Marguerita"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Marguerita vista de cima no papel kraft, luz de flash.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Marguerita</h4><p class="corpo apoio">Molho de tomate, muçarela, rodelas de tomate, manjericão fresco e azeite.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">A partir de</span><span class="pizza__preco">R$ 32,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Escolher opção de Marguerita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          <li class="pizza" data-id="calabresa" data-tipo="salgada" data-opcoes="Broto|4 fatias|32.9;Média|6 fatias|49.9;Grande|8 fatias|62.9" data-padrao="1" data-borda="1">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Salgada</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Calabresa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Calabresa"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Calabresa vista de cima no papel kraft, luz de flash.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Calabresa</h4><p class="corpo apoio">Molho de tomate, muçarela, linguiça calabresa fatiada, cebola em rodelas, azeitonas e orégano.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">A partir de</span><span class="pizza__preco">R$ 32,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Escolher opção de Calabresa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          <li class="pizza" data-id="portuguesa" data-tipo="salgada" data-opcoes="Broto|4 fatias|34.9;Média|6 fatias|54.9;Grande|8 fatias|68.9" data-padrao="1" data-borda="1">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Salgada</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Portuguesa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Portuguesa"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Portuguesa vista de cima no papel kraft, luz de flash.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Portuguesa</h4><p class="corpo apoio">Molho de tomate, muçarela, presunto, ovo cozido, cebola, pimentão, azeitonas e orégano.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">A partir de</span><span class="pizza__preco">R$ 34,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Escolher opção de Portuguesa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          <li class="pizza" data-id="frango" data-tipo="salgada" data-opcoes="Broto|4 fatias|34.9;Média|6 fatias|54.9;Grande|8 fatias|68.9" data-padrao="1" data-borda="1">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Salgada</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Frango com Catupiry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Frango com Catupiry"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Frango com Catupiry, fatia saindo e queijo puxando.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Frango com Catupiry</h4><p class="corpo apoio">Molho de tomate, muçarela, frango desfiado temperado, requeijão cremoso (tipo Catupiry) e orégano.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">A partir de</span><span class="pizza__preco">R$ 34,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Escolher opção de Frango com Catupiry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          <li class="pizza" data-id="quatro-queijos" data-tipo="salgada" data-opcoes="Broto|4 fatias|36.9;Média|6 fatias|57.9;Grande|8 fatias|72.9" data-padrao="1" data-borda="1">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Salgada</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Quatro Queijos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Quatro Queijos"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Quatro Queijos vista de cima no papel kraft, luz de flash.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Quatro Queijos</h4><p class="corpo apoio">Molho de tomate, muçarela, provolone, parmesão e gorgonzola.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">A partir de</span><span class="pizza__preco">R$ 36,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Escolher opção de Quatro Queijos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          <li class="pizza" data-id="pepperoni" data-tipo="salgada" data-opcoes="Broto|4 fatias|36.9;Média|6 fatias|57.9;Grande|8 fatias|72.9" data-padrao="1" data-borda="1">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Salgada</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Pepperoni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Pepperoni"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Pepperoni vista de cima no papel kraft, luz de flash.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Pepperoni</h4><p class="corpo apoio">Molho de tomate, muçarela, fatias de salame pepperoni e orégano.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">A partir de</span><span class="pizza__preco">R$ 36,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Escolher opção de Pepperoni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          <li class="pizza" data-id="bacon-milho" data-tipo="salgada" data-opcoes="Broto|4 fatias|34.9;Média|6 fatias|54.9;Grande|8 fatias|68.9" data-padrao="1" data-borda="1">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Salgada</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Bacon com Milho"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Bacon com Milho"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Bacon com Milho vista de cima no papel kraft, luz de flash.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Bacon com Milho</h4><p class="corpo apoio">Molho de tomate, muçarela, bacon em cubos crocantes, milho verde e orégano.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">A partir de</span><span class="pizza__preco">R$ 34,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Escolher opção de Bacon com Milho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          </ul>
+        </div>
+        <div class="carrossel" id="doces">
+          <div class="carrossel__topo">
+            <h3 class="subtitulo carrossel__titulo" id="doces-titulo">Doces</h3>
+            <div class="carrossel__setas" hidden>
+              <button class="carrossel__seta" type="button" data-dir="-1" aria-label="Voltar em Doces"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button class="carrossel__seta" type="button" data-dir="1" aria-label="Avançar em Doces"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <ul class="carrossel__trilho" tabindex="0" aria-labelledby="doces-titulo">
+          <li class="pizza" data-id="brigadeiro" data-tipo="doce" data-opcoes="Broto|4 fatias|29.9;Média|6 fatias|44.9;Grande|8 fatias|56.9" data-padrao="1" data-borda="1">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Doce</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Brigadeiro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Brigadeiro"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Brigadeiro de perto, granulado e brilho do chocolate.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Brigadeiro</h4><p class="corpo apoio">Brigadeiro cremoso e chocolate granulado.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">A partir de</span><span class="pizza__preco">R$ 29,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Escolher opção de Brigadeiro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          <li class="pizza" data-id="banana" data-tipo="doce" data-opcoes="Broto|4 fatias|29.9;Média|6 fatias|44.9;Grande|8 fatias|56.9" data-padrao="1" data-borda="1">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Doce</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Banana com Canela"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Banana com Canela"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Banana com Canela vista de cima no papel kraft.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Banana com Canela</h4><p class="corpo apoio">Muçarela, banana fatiada, leite condensado, açúcar e canela em pó.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">A partir de</span><span class="pizza__preco">R$ 29,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Escolher opção de Banana com Canela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          <li class="pizza" data-id="romeu-julieta" data-tipo="doce" data-opcoes="Broto|4 fatias|29.9;Média|6 fatias|44.9;Grande|8 fatias|56.9" data-padrao="1" data-borda="1">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Doce</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Romeu e Julieta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Romeu e Julieta"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Romeu e Julieta, goiabada derretida puxando.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Romeu e Julieta</h4><p class="corpo apoio">Muçarela e goiabada cremosa derretida.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">A partir de</span><span class="pizza__preco">R$ 29,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Escolher opção de Romeu e Julieta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          </ul>
+        </div>
+      </div>
+      <div class="painel" role="tabpanel" id="painel-hamburgueres" aria-labelledby="aba-hamburgueres">
+        <div class="carrossel" id="burgers">
+          <div class="carrossel__topo">
+            <h3 class="subtitulo carrossel__titulo" id="burgers-titulo">Hambúrgueres</h3>
+            <div class="carrossel__setas" hidden>
+              <button class="carrossel__seta" type="button" data-dir="-1" aria-label="Voltar em Hambúrgueres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button class="carrossel__seta" type="button" data-dir="1" aria-label="Avançar em Hambúrgueres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <ul class="carrossel__trilho" tabindex="0" aria-labelledby="burgers-titulo">
+          <li class="pizza" data-id="crosta-classico" data-tipo="burger" data-opcoes="Simples|1 blend de 150 g|29.9;Duplo|2 blends de 150 g|39.9" data-padrao="0">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Hambúrguer</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Crosta Clássico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Crosta Clássico"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Clássico de frente, queijo escorrendo, flash.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Crosta Clássico</h4><p class="corpo apoio">Pão brioche, blend bovino, queijo prato, alface, tomate e molho da casa.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">A partir de</span><span class="pizza__preco">R$ 29,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Escolher opção de Crosta Clássico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          <li class="pizza" data-id="cheddar-bacon" data-tipo="burger" data-opcoes="Simples|1 blend de 150 g|34.9;Duplo|2 blends de 150 g|44.9" data-padrao="0">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Hambúrguer</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Cheddar e Bacon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Cheddar e Bacon"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Cheddar escorrendo pelo blend, bacon aparente.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Cheddar e Bacon</h4><p class="corpo apoio">Pão brioche, blend bovino, cheddar cremoso, bacon crocante e cebola caramelizada.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">A partir de</span><span class="pizza__preco">R$ 34,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Escolher opção de Cheddar e Bacon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          <li class="pizza" data-id="calabresa-chapa" data-tipo="burger" data-opcoes="Simples|1 blend de 150 g|33.9;Duplo|2 blends de 150 g|43.9" data-padrao="0">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Hambúrguer</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Calabresa na Chapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Calabresa na Chapa"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Calabresa tostada saindo do pão, de perto.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Calabresa na Chapa</h4><p class="corpo apoio">Pão brioche, blend bovino, calabresa fatiada, muçarela, cebola roxa e maionese de alho.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">A partir de</span><span class="pizza__preco">R$ 33,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Escolher opção de Calabresa na Chapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          <li class="pizza" data-id="quatro-queijos-burger" data-tipo="burger" data-opcoes="Simples|1 blend de 150 g|35.9;Duplo|2 blends de 150 g|45.9" data-padrao="0">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Hambúrguer</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Quatro Queijos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Quatro Queijos"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Queijos derretendo em camadas, corte lateral.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Quatro Queijos</h4><p class="corpo apoio">Pão brioche, blend bovino, muçarela, provolone, gorgonzola e parmesão.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">A partir de</span><span class="pizza__preco">R$ 35,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Escolher opção de Quatro Queijos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          <li class="pizza" data-id="frango-crocante" data-tipo="burger" data-opcoes="Simples|1 blend de 150 g|31.9;Duplo|2 blends de 150 g|41.9" data-padrao="0">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Hambúrguer</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Frango Crocante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Frango Crocante"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Frango empanado crocante, mordida de perto.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Frango Crocante</h4><p class="corpo apoio">Pão brioche, filé de frango empanado, requeijão cremoso, alface e tomate.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">A partir de</span><span class="pizza__preco">R$ 31,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Escolher opção de Frango Crocante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          <li class="pizza" data-id="veggie" data-tipo="burger" data-opcoes="Simples|1 blend de 150 g|32.9;Duplo|2 blends de 150 g|42.9" data-padrao="0">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Hambúrguer</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Veggie da Casa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Veggie da Casa"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Veggie aberto mostrando as camadas, flash.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Veggie da Casa</h4><p class="corpo apoio">Pão brioche, hambúrguer de grão-de-bico, muçarela, rúcula, tomate e maionese de ervas.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">A partir de</span><span class="pizza__preco">R$ 32,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Escolher opção de Veggie da Casa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          </ul>
+        </div>
+      </div>
+      <div class="painel" role="tabpanel" id="painel-batatas" aria-labelledby="aba-batatas">
+        <div class="carrossel" id="porcoes">
+          <div class="carrossel__topo">
+            <h3 class="subtitulo carrossel__titulo" id="porcoes-titulo">Batatas</h3>
+            <div class="carrossel__setas" hidden>
+              <button class="carrossel__seta" type="button" data-dir="-1" aria-label="Voltar em Batatas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button class="carrossel__seta" type="button" data-dir="1" aria-label="Avançar em Batatas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <ul class="carrossel__trilho" tabindex="0" aria-labelledby="porcoes-titulo">
+          <li class="pizza" data-id="batata-frita" data-tipo="batata" data-opcoes="P|Pra um|14.9;M|Pra dois|19.9;G|Pra galera|24.9" data-padrao="1">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Batata</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Batata frita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Batata frita"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Porção transbordando do papel kraft, flash.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Batata frita</h4><p class="corpo apoio">Batata palito crocante com sal.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">A partir de</span><span class="pizza__preco">R$ 14,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Escolher opção de Batata frita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          <li class="pizza" data-id="batata-cheddar" data-tipo="batata" data-opcoes="M|Pra dois|27.9;G|Pra galera|34.9" data-padrao="0">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Batata</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Batata com cheddar e bacon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Batata com cheddar e bacon"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Cheddar puxando na batata, bacon por cima.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Batata com cheddar e bacon</h4><p class="corpo apoio">Batata palito coberta com cheddar cremoso e bacon crocante.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">A partir de</span><span class="pizza__preco">R$ 27,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Escolher opção de Batata com cheddar e bacon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          <li class="pizza" data-id="batata-rustica" data-tipo="batata" data-opcoes="M|Pra dois|22.9;G|Pra galera|28.9" data-padrao="0">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Batata</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Batata rústica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Batata rústica"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Gomos dourados com alecrim, vista de cima.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Batata rústica</h4><p class="corpo apoio">Batata em gomos com casca, alho e alecrim.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">A partir de</span><span class="pizza__preco">R$ 22,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Escolher opção de Batata rústica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          </ul>
+        </div>
+        <div class="carrossel" id="combos">
+          <div class="carrossel__topo">
+            <h3 class="subtitulo carrossel__titulo" id="combos-titulo">Combos</h3>
+            <div class="carrossel__setas" hidden>
+              <button class="carrossel__seta" type="button" data-dir="-1" aria-label="Voltar em Combos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button class="carrossel__seta" type="button" data-dir="1" aria-label="Avançar em Combos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <ul class="carrossel__trilho" tabindex="0" aria-labelledby="combos-titulo">
+          <li class="pizza" data-id="combo-classico" data-tipo="combo" data-opcoes="||44.9" data-padrao="0">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Combo</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Combo Clássico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Combo Clássico"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Hambúrguer, batata e lata juntos na bandeja.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Combo Clássico</h4><p class="corpo apoio">Crosta Clássico simples, batata frita M e refrigerante lata.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">Preço</span><span class="pizza__preco">R$ 44,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Adicionar Combo Clássico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          <li class="pizza" data-id="combo-cheddar" data-tipo="combo" data-opcoes="||54.9" data-padrao="0">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Combo</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Combo Cheddar e Bacon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Combo Cheddar e Bacon"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Combo na bandeja, cheddar em destaque.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Combo Cheddar e Bacon</h4><p class="corpo apoio">Cheddar e Bacon simples, batata com cheddar e bacon M e refrigerante lata.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">Preço</span><span class="pizza__preco">R$ 54,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Adicionar Combo Cheddar e Bacon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          <li class="pizza" data-id="combo-frango" data-tipo="combo" data-opcoes="||46.9" data-padrao="0">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Combo</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Combo Frango"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Combo Frango"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Combo com o copo de ice tea suando.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Combo Frango</h4><p class="corpo apoio">Frango Crocante simples, batata frita M e ice tea.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">Preço</span><span class="pizza__preco">R$ 46,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Adicionar Combo Frango"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          <li class="pizza" data-id="combo-dupla" data-tipo="combo" data-opcoes="||84.9" data-padrao="0">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Combo</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Combo Dupla"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Combo Dupla"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Duas mãos pegando o combo ao mesmo tempo.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Combo Dupla</h4><p class="corpo apoio">Dois Crosta Clássico simples, batata frita G e dois refrigerantes lata.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">Preço</span><span class="pizza__preco">R$ 84,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Adicionar Combo Dupla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          </ul>
+        </div>
+      </div>
+      <div class="painel" role="tabpanel" id="painel-bebidas" aria-labelledby="aba-bebidas">
+        <div class="carrossel" id="refrigerantes">
+          <div class="carrossel__topo">
+            <h3 class="subtitulo carrossel__titulo" id="refrigerantes-titulo">Refrigerantes</h3>
+            <div class="carrossel__setas" hidden>
+              <button class="carrossel__seta" type="button" data-dir="-1" aria-label="Voltar em Refrigerantes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button class="carrossel__seta" type="button" data-dir="1" aria-label="Avançar em Refrigerantes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <ul class="carrossel__trilho" tabindex="0" aria-labelledby="refrigerantes-titulo">
+          <li class="pizza" data-id="coca" data-tipo="refri" data-opcoes="Lata|350 ml|6.9;Garrafa|2 litros|14.9" data-padrao="0">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Refrigerante</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Coca-Cola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Coca-Cola"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Lata suando no gelo, luz de flash.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Coca-Cola</h4><p class="corpo apoio">Lata 350 ml ou garrafa 2 litros, bem gelada.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">A partir de</span><span class="pizza__preco">R$ 6,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Escolher opção de Coca-Cola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          <li class="pizza" data-id="coca-zero" data-tipo="refri" data-opcoes="Lata|350 ml|6.9;Garrafa|2 litros|14.9" data-padrao="0">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Refrigerante</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Coca-Cola Zero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Coca-Cola Zero"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Lata suando no gelo, luz de flash.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Coca-Cola Zero</h4><p class="corpo apoio">Lata 350 ml ou garrafa 2 litros, bem gelada.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">A partir de</span><span class="pizza__preco">R$ 6,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Escolher opção de Coca-Cola Zero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          <li class="pizza" data-id="sprite" data-tipo="refri" data-opcoes="Lata|350 ml|6.9;Garrafa|2 litros|13.9" data-padrao="0">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Refrigerante</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Sprite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Sprite"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Lata suando no gelo, luz de flash.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Sprite</h4><p class="corpo apoio">Lata 350 ml ou garrafa 2 litros, bem gelada.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">A partir de</span><span class="pizza__preco">R$ 6,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Escolher opção de Sprite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          <li class="pizza" data-id="guaravita" data-tipo="refri" data-opcoes="Copo|290 ml|3.5" data-padrao="0">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Refrigerante</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Guaravita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Guaravita"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Copinho com canudo, gelo em volta.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Guaravita</h4><p class="corpo apoio">Copo 290 ml, gelado.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">Preço</span><span class="pizza__preco">R$ 3,50</span></p><button class="adicionar" type="button" data-escolher aria-label="Adicionar Guaravita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          </ul>
+        </div>
+        <div class="carrossel" id="sucos">
+          <div class="carrossel__topo">
+            <h3 class="subtitulo carrossel__titulo" id="sucos-titulo">Sucos</h3>
+            <div class="carrossel__setas" hidden>
+              <button class="carrossel__seta" type="button" data-dir="-1" aria-label="Voltar em Sucos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button class="carrossel__seta" type="button" data-dir="1" aria-label="Avançar em Sucos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <ul class="carrossel__trilho" tabindex="0" aria-labelledby="sucos-titulo">
+          <li class="pizza" data-id="suco-laranja" data-tipo="suco" data-opcoes="Copo|300 ml|9.9;Copo grande|500 ml|13.9" data-padrao="0">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Suco</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Laranja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Laranja"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Copo com gomo de laranja na borda.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Laranja</h4><p class="corpo apoio">Laranja espremida na hora.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">A partir de</span><span class="pizza__preco">R$ 9,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Escolher opção de Laranja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          <li class="pizza" data-id="suco-limao" data-tipo="suco" data-opcoes="Copo|300 ml|9.9;Copo grande|500 ml|13.9" data-padrao="0">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Suco</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Limão"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Limão"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Copo com rodela de limão e gelo.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Limão</h4><p class="corpo apoio">Limão, água e açúcar a gosto.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">A partir de</span><span class="pizza__preco">R$ 9,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Escolher opção de Limão"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          <li class="pizza" data-id="suco-maracuja" data-tipo="suco" data-opcoes="Copo|300 ml|9.9;Copo grande|500 ml|13.9" data-padrao="0">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Suco</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Maracujá"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Maracujá"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Copo amarelo com espuma, flash.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Maracujá</h4><p class="corpo apoio">Polpa de maracujá batida na hora.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">A partir de</span><span class="pizza__preco">R$ 9,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Escolher opção de Maracujá"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          <li class="pizza" data-id="suco-abacaxi" data-tipo="suco" data-opcoes="Copo|300 ml|9.9;Copo grande|500 ml|13.9" data-padrao="0">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Suco</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Abacaxi com hortelã"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Abacaxi com hortelã"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Copo com folha de hortelã por cima.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Abacaxi com hortelã</h4><p class="corpo apoio">Abacaxi e folhas de hortelã batidos na hora.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">A partir de</span><span class="pizza__preco">R$ 9,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Escolher opção de Abacaxi com hortelã"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          </ul>
+        </div>
+        <div class="carrossel" id="chas">
+          <div class="carrossel__topo">
+            <h3 class="subtitulo carrossel__titulo" id="chas-titulo">Chás</h3>
+            <div class="carrossel__setas" hidden>
+              <button class="carrossel__seta" type="button" data-dir="-1" aria-label="Voltar em Chás"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button class="carrossel__seta" type="button" data-dir="1" aria-label="Avançar em Chás"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <ul class="carrossel__trilho" tabindex="0" aria-labelledby="chas-titulo">
+          <li class="pizza" data-id="ice-tea-pessego" data-tipo="cha" data-opcoes="Copo|400 ml|8.9" data-padrao="0">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Chá</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Ice tea de pêssego"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Ice tea de pêssego"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Copo alto com gelo e fatia de pêssego.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Ice tea de pêssego</h4><p class="corpo apoio">Chá preto gelado com pêssego.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">Preço</span><span class="pizza__preco">R$ 8,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Adicionar Ice tea de pêssego"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          <li class="pizza" data-id="ice-tea-limao" data-tipo="cha" data-opcoes="Copo|400 ml|8.9" data-padrao="0">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Chá</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Ice tea de limão"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Ice tea de limão"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Copo alto com gelo e rodela de limão.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Ice tea de limão</h4><p class="corpo apoio">Chá preto gelado com limão.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">Preço</span><span class="pizza__preco">R$ 8,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Adicionar Ice tea de limão"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          <li class="pizza" data-id="cha-mate" data-tipo="cha" data-opcoes="Copo|400 ml|7.9" data-padrao="0">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Chá</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Chá mate com limão"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Chá mate com limão"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Copo de mate com limão, gelo aparente.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Chá mate com limão</h4><p class="corpo apoio">Mate gelado com limão espremido.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">Preço</span><span class="pizza__preco">R$ 7,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Adicionar Chá mate com limão"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          <li class="pizza" data-id="cha-hibisco" data-tipo="cha" data-opcoes="Copo|400 ml|8.9" data-padrao="0">
+            <div class="pizza__foto">
+              <span class="selo rotulo">Chá</span>
+              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Chá de hibisco gelado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
+              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Chá de hibisco gelado"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Copo vermelho translúcido contra a luz.</span></div></div>
+            </div>
+            <div class="pizza__info"><h4 class="subtitulo">Chá de hibisco gelado</h4><p class="corpo apoio">Hibisco gelado, levemente adoçado.</p></div>
+            <div class="pizza__pe"><p><span class="rotulo apoio">Preço</span><span class="pizza__preco">R$ 8,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Adicionar Chá de hibisco gelado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= COMO FUNCIONA ======================= -->
+<section class="secao laranja" id="como-funciona" aria-labelledby="titulo-como">
+  <div class="fundo-foto" role="img" aria-label="Área reservada para a foto de fundo do bloco laranja"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · Fundo do bloco</span><span class="corpo">Imagem na lateral direita, depois da moto, se espalhando por trás do bloco e seguindo o laranja.</span></div></div>
+  <div class="dentro">
+    <h2 class="titulo" id="titulo-como">Pediu, acompanhou, comeu.</h2>
+    <div class="passos" id="passos">
+      <svg class="rabisco desenha" viewBox="0 0 1000 48" preserveAspectRatio="none" aria-hidden="true"><path style="--comp:1100" vector-effect="non-scaling-stroke" d="M10 26 C 120 4, 220 44, 330 24 S 560 6, 660 26 S 880 40, 990 22"/></svg>
+      <ol class="passos-lista">
+      <li class="passo"><svg class="passo__icone" viewBox="0 0 130 104" aria-hidden="true">
+          <g class="pz-base"><circle class="cheio" cx="50" cy="54" r="42"/><circle class="vazado" cx="50" cy="54" r="33"/></g>
+          <circle class="cheio pz-top" style="--i:0" cx="36" cy="42" r="6"/>
+          <circle class="cheio pz-top" style="--i:1" cx="56" cy="36" r="5"/>
+          <circle class="cheio pz-top" style="--i:2" cx="32" cy="64" r="6"/>
+          <circle class="cheio pz-top" style="--i:3" cx="52" cy="62" r="5"/>
+          <circle class="cheio pz-top" style="--i:4" cx="68" cy="52" r="6"/>
+          <circle class="cheio pz-top" style="--i:5" cx="44" cy="78" r="4"/>
+          <path class="cheio pz-fatia" d="M58 46 L96 20 A44 44 0 0 0 78 8 Z"/>
+          <g class="pz-pa"><path class="traco" stroke-width="7" d="M104 72 L122 50"/><circle class="cheio" cx="98" cy="80" r="17"/><path class="traco-vazado" stroke-width="4" d="M98 72v16M90 80h16"/></g>
+        </svg><span class="passo__num" aria-hidden="true">1</span><h3 class="subtitulo">Monte o pedido</h3><p>Sabor, tamanho e quantas quiser.</p></li>
+      <li class="passo"><svg class="passo__icone" viewBox="0 0 130 104" aria-hidden="true">
+          <g class="rl-linha"><path class="traco" stroke-width="4" d="M4 44h14M8 56h12M4 68h14"/></g>
+          <path class="cheio" d="M50 6h16v8H50z"/>
+          <circle class="traco rl-aro" stroke-width="7" cx="58" cy="54" r="34"/>
+          <path class="traco rl-ponteiro" stroke-width="6" d="M58 54 V30"/>
+          <circle class="cheio" cx="58" cy="54" r="5"/>
+          <text class="cheio rl-texto" x="58" y="80" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-weight="800" font-size="13">1 min</text>
+          <g class="rl-carrinho"><path class="traco" stroke-width="5" d="M90 64h7l5 20h20l5-14h-28"/><circle class="cheio" cx="104" cy="94" r="4"/><circle class="cheio" cx="120" cy="94" r="4"/><path class="traco rl-check" stroke-width="4" d="M106 74l5 5 9-9"/></g>
+        </svg><span class="passo__num" aria-hidden="true">2</span><h3 class="subtitulo">Feche em um minuto</h3><p>Entrega ou retirada.</p></li>
+      <li class="passo"><svg class="passo__icone" viewBox="0 0 130 104" aria-hidden="true">
+          <g class="mt-vento"><path class="traco" stroke-width="4" d="M2 52h14M6 64h12M2 76h14"/></g>
+          <g class="mt-moto">
+            <rect class="cheio" x="22" y="8" width="38" height="30" rx="4"/>
+            <path class="vazado" d="M41 13c5 5 8 8 6 14-1 3-3 5-6 5s-6-2-6-6c0-3 2-4 3-5 0 2 1 3 2 3 1-3 1-7 1-11z"/>
+            <rect class="cheio" x="30" y="40" width="26" height="7" rx="3.5"/>
+            <path class="cheio" d="M18 70c0-14 9-22 22-22h18c8 0 12 6 12 12v4h20v6z"/>
+            <path class="traco" stroke-width="8" d="M84 68 L100 30"/>
+            <path class="traco" stroke-width="6" d="M94 28h16"/>
+            <path class="traco" stroke-width="5" d="M92 82a14 14 0 0 1 24-10"/>
+            <g class="mt-roda"><circle class="cheio" cx="36" cy="82" r="13"/><circle class="vazado" cx="36" cy="82" r="5"/><path class="traco-vazado" stroke-width="3" d="M36 71v5"/></g>
+            <g class="mt-roda"><circle class="cheio" cx="106" cy="82" r="13"/><circle class="vazado" cx="106" cy="82" r="5"/><path class="traco-vazado" stroke-width="3" d="M106 71v5"/></g>
+          </g>
+        </svg><span class="passo__num" aria-hidden="true">3</span><h3 class="subtitulo">Acompanhe pelo WhatsApp</h3><p>A gente avisa quando entrar no forno e quando sair pra entrega.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= A CASA ======================= -->
+<section class="secao" id="novidades" aria-labelledby="titulo-casa">
+  <div class="dentro">
+    <div class="casa-cabeca">
+      <h2 class="titulo" id="titulo-casa">Tem coisa nova saindo do forno.</h2>
+    </div>
+    <div class="bento">
+      <div class="bento__a reserva-foto" role="img" aria-label="Área reservada para a foto da mesa cheia">
+        <div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · Mesa cheia</span><span class="corpo">Galera dividindo uma grande, mãos puxando fatias, flash e grande-angular.</span></div>
+      </div>
+      <article class="bento__pilar bento__combo" data-id="combo-do-dia" data-tipo="combo" data-nome="Combo do dia" data-ing="Calabresa grande + Coca-Cola 2L." data-opcoes="Calabresa grande + Coca-Cola 2L|8 fatias e 2 litros|69.9" data-padrao="0">
+        <div class="reserva-foto" role="img" aria-label="Área reservada para foto da calabresa grande com a Coca-Cola 2L"><div class="reserva-foto__rotulo"><span class="rotulo">Foto · Calabresa + Coca 2L</span></div></div>
+        <div class="bento__texto">
+          <span class="bento__selo">Combo do dia</span>
+          <h3 class="subtitulo">Calabresa grande + Coca-Cola 2L</h3>
+          <div class="bento__pe"><p class="bento__preco"><s>R$ 77,80</s><b>R$ 69,90</b></p><button class="botao" type="button" data-escolher>Pedir o combo</button></div>
+        </div>
+      </article>
+      <article class="bento__pilar bento__promo" data-id="promo-brigadeiro" data-tipo="doce" data-nome="Brigadeiro broto" data-ing="Promoção da semana: a broto de brigadeiro com granulado por menos." data-opcoes="Broto|4 fatias|19.9" data-padrao="0">
+        <div class="reserva-foto" role="img" aria-label="Área reservada para foto da pizza de brigadeiro broto"><div class="reserva-foto__rotulo"><span class="rotulo">Foto · Brigadeiro broto</span></div></div>
+        <div class="bento__texto">
+          <span class="bento__selo">Promoção da semana</span>
+          <h3 class="subtitulo">Brigadeiro broto pra fechar a noite</h3>
+          <div class="bento__pe"><p class="bento__preco"><s>R$ 29,90</s><b>R$ 19,90</b></p><button class="botao" type="button" data-escolher>Pedir a doce</button></div>
+        </div>
+      </article>
+      <article class="bento__pilar bento__novo" data-id="burrata-pesto" data-tipo="salgada" data-nome="Burrata com Pesto" data-ing="Molho de tomate, burrata inteira no centro, pesto de manjericão e tomatinho assado no forno a lenha." data-opcoes="Broto|4 fatias|39.9;Média|6 fatias|62.9;Grande|8 fatias|79.9" data-padrao="1" data-borda="1">
+        <div class="reserva-foto" role="img" aria-label="Área reservada para foto da pizza nova de burrata com pesto"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · Sabor novo</span><span class="corpo">Burrata sendo aberta no centro da pizza, pesto escorrendo. Lado esquerdo escuro para o texto.</span></div></div>
+        <div class="bento__texto">
+          <span class="bento__selo">Sabor novo</span>
+          <h3 class="titulo">Burrata com Pesto</h3>
+          <p class="corpo">Molho de tomate, burrata inteira no centro, pesto de manjericão e tomatinho assado no forno a lenha.</p>
+          <div class="bento__pe"><p class="bento__preco"><span class="rotulo">A partir de</span><b>R$ 39,90</b></p><button class="botao" type="button" data-escolher>Provar a nova</button></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="feed" id="feed">
+      <div class="feed__cabeca">
+        <p class="subtitulo">Marca a gente: <span>@thecrosta</span></p>
+      </div>
+      <div class="feed__janela">
+        <ul class="feed__trilho" id="feed-trilho">
+          <li class="post"><div class="reserva-foto" role="img" aria-label="Área reservada para foto do feed: fatia puxando queijo"><div class="reserva-foto__rotulo"><span class="rotulo">Feed · 1:1</span><span class="corpo">Fatia puxando queijo, de perto.</span></div></div><div class="post__acoes" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="curtido" d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><svg class="salvar" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div></li>
+          <li class="post"><div class="reserva-foto" role="img" aria-label="Área reservada para foto do feed: brinde na mesa"><div class="reserva-foto__rotulo"><span class="rotulo">Feed · 1:1</span><span class="corpo">Brinde com a pizza no centro.</span></div></div><div class="post__acoes" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="curtido" d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><svg class="salvar" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div></li>
+          <li class="post"><div class="reserva-foto" role="img" aria-label="Área reservada para foto do feed: forno a lenha aceso"><div class="reserva-foto__rotulo"><span class="rotulo">Feed · 1:1</span><span class="corpo">Forno a lenha aceso, pá entrando.</span></div></div><div class="post__acoes" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="curtido" d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><svg class="salvar" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div></li>
+          <li class="post"><div class="reserva-foto" role="img" aria-label="Área reservada para foto do feed: caixa da The Crosta"><div class="reserva-foto__rotulo"><span class="rotulo">Feed · 1:1</span><span class="corpo">Caixa com o logo abrindo no sofá.</span></div></div><div class="post__acoes" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="curtido" d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><svg class="salvar" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div></li>
+          <li class="post"><div class="reserva-foto" role="img" aria-label="Área reservada para foto do feed: selfie com a pizza"><div class="reserva-foto__rotulo"><span class="rotulo">Feed · 1:1</span><span class="corpo">Selfie de grupo com a grande.</span></div></div><div class="post__acoes" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="curtido" d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><svg class="salvar" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div></li>
+          <li class="post"><div class="reserva-foto" role="img" aria-label="Área reservada para foto do feed: pizza doce"><div class="reserva-foto__rotulo"><span class="rotulo">Feed · 1:1</span><span class="corpo">Brigadeiro de perto, granulado brilhando.</span></div></div><div class="post__acoes" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="curtido" d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><svg class="salvar" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= AVALIAÇÕES ======================= -->
+<section class="secao secao--colada" id="avaliacoes" aria-labelledby="titulo-avaliacoes">
+  <div class="dentro">
+    <div class="cabeca-secao">
+      <h2 class="titulo" id="titulo-avaliacoes">O que a galera anda dizendo.</h2>
+    </div>
+    <div class="baloes">
+      <figure class="balao"><blockquote><p class="estrelas" role="img" aria-label="Nota 5 de 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></p><p>"A massa é super leve, crocante na borda e macia por dentro. Dá para sentir que os ingredientes são frescos e o molho de tomate é artesanal. Virou minha pizzaria favorita!"</p></blockquote><figcaption><span class="inicial" aria-hidden="true">MS</span><b>Mariana Silva</b></figcaption></figure>
+      <figure class="balao"><blockquote><p class="estrelas" role="img" aria-label="Nota 5 de 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></p><p>"Pedi num sábado à noite e chegou antes do prazo, ainda pelando de quente. A embalagem veio bem lacrada e a pizza intacta. Nota 10 para o delivery!"</p></blockquote><figcaption><span class="inicial" aria-hidden="true">LO</span><b>Lucas Oliveira</b></figcaption></figure>
+      <figure class="balao"><blockquote><p class="estrelas" role="img" aria-label="Nota 5 de 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></p><p>"Recheio muito generoso, sem miséria! A de Frango com Catupiry é sensacional e a borda recheada vale cada centavo. Com certeza vou pedir de novo."</p></blockquote><figcaption><span class="inicial" aria-hidden="true">CF</span><b>Camila Ferreira</b></figcaption></figure>
+      <figure class="balao"><blockquote><p class="estrelas" role="img" aria-label="Nota 5 de 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></p><p>"Atendimento impecável, equipe super simpática e atenciosa. O ambiente é bem aconchegante para ir com a família e o pedido saiu rápido mesmo com a casa cheia."</p></blockquote><figcaption><span class="inicial" aria-hidden="true">RM</span><b>Rafael Mendes</b></figcaption></figure>
+      <figure class="balao"><blockquote><p class="estrelas" role="img" aria-label="Nota 5 de 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></p><p>"As salgadas já são maravilhosas, mas a pizza doce roubou a cena. Chocolate de verdade, nada enjoativo. Ótimo custo-benefício!"</p></blockquote><figcaption><span class="inicial" aria-hidden="true">JC</span><b>Juliana Costa</b></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PERGUNTAS ======================= -->
+<section class="secao secao--colada" id="perguntas" aria-labelledby="titulo-perguntas">
+  <div class="dentro perguntas-grade">
+    <h2 class="titulo" id="titulo-perguntas">Perguntas rápidas</h2>
+    <div class="faq">
+      <details><summary>Quanto tempo demora?<span class="mais" aria-hidden="true"></span></summary><p class="resposta corpo">De 35 a 50 minutos, conforme a distância.</p></details>
+      <details><summary>Quanto custa a entrega?<span class="mais" aria-hidden="true"></span></summary><p class="resposta corpo">R$ 6,90 até 5 km.</p></details>
+      <details><summary>Como eu pago?<span class="mais" aria-hidden="true"></span></summary><p class="resposta corpo">Pix ou cartão direto no site, ou pague na hora, na entrega ou na retirada.</p></details>
+      <details><summary>E se eu quiser retirar?<span class="mais" aria-hidden="true"></span></summary><p class="resposta corpo">Fica pronta em cerca de 25 minutos, e o site mostra o horário.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= RESERVAS ======================= -->
+<section class="secao escuro" id="reservas" aria-labelledby="titulo-reservas">
+  <div class="dentro reserva-grade">
+    <div class="reserva-intro">
+      <h2 class="titulo" id="titulo-reservas">Bora de mesa? Reserve a sua.</h2>
+      <p class="abertura">Escolha o dia, o horário e quantas pessoas vão. Dia riscado é dia lotado. Mais de 12 pessoas? <a class="link-texto" href="https://wa.me/?text=Oi%2C%20The%20Crosta!%20Quero%20reservar%20uma%20mesa%20para%20mais%20de%2012%20pessoas." style="text-decoration-thickness:2px;text-underline-offset:4px">Chama no WhatsApp</a>.</p>
+      <ul class="legenda-cal">
+        <li><i class="l-livre" aria-hidden="true">12</i><span>Dia com mesa</span></li>
+        <li><i class="l-lotado" aria-hidden="true">12</i><span>Dia lotado</span></li>
+        <li><i class="l-fechado" aria-hidden="true">12</i><span>Segunda e terça, reservas fechadas</span></li>
+      </ul>
+    </div>
+
+    <div class="cartao-reserva" id="cartao-reserva">
+      <form class="form-reserva" id="form-reserva" novalidate>
+        <div class="campo-grupo">
+          <div class="cal" id="cal">
+            <div class="cal__topo">
+              <button class="cal__nav" type="button" id="mes-antes" aria-label="Mês anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <p class="subtitulo" id="mes-nome" aria-live="polite">Dezembro 2026</p>
+              <button class="cal__nav" type="button" id="mes-depois" aria-label="Próximo mês"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+            <div class="cal__grade" aria-hidden="true">
+              <span class="cal__sem rotulo">D</span><span class="cal__sem rotulo">S</span><span class="cal__sem rotulo">T</span><span class="cal__sem rotulo">Q</span><span class="cal__sem rotulo">Q</span><span class="cal__sem rotulo">S</span><span class="cal__sem rotulo">S</span>
+            </div>
+            <div class="cal__grade" id="cal-dias" role="group" aria-labelledby="mes-nome"></div>
+            <p class="erro-msg" id="erro-dia" hidden>Escolha um dia com mesa no calendário.</p>
+            <noscript><p class="dica">O calendário precisa de JavaScript. Chame no WhatsApp para reservar.</p></noscript>
+          </div>
+        </div>
+
+        <div class="campo-grupo">
+          <fieldset class="campo">
+            <legend>Horário <span class="dica" id="dia-escolhido"></span></legend>
+            <div class="horarios" id="horarios"></div>
+            <p class="erro-msg" id="erro-hora" hidden>Escolha um horário.</p>
+          </fieldset>
+          <div class="campo">
+            <span class="rotulo-campo" id="rot-pessoas">Pessoas</span>
+            <div class="contador" role="group" aria-labelledby="rot-pessoas">
+              <button type="button" id="pessoas-menos" aria-label="Menos uma pessoa">−</button>
+              <output id="pessoas" aria-live="polite">2</output>
+              <button type="button" id="pessoas-mais" aria-label="Mais uma pessoa">+</button>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="r-nome">Seu nome</label>
+            <input class="entrada" id="r-nome" name="nome" autocomplete="name" required aria-describedby="erro-r-nome">
+            <p class="erro-msg" id="erro-r-nome" hidden>Diga o nome da reserva.</p>
+          </div>
+          <div class="campo">
+            <label for="r-whats">WhatsApp</label>
+            <input class="entrada" id="r-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 98765-4321" required aria-describedby="d-r-whats erro-r-whats">
+            <p class="dica" id="d-r-whats">Pra confirmar a sua mesa.</p>
+            <p class="erro-msg" id="erro-r-whats" hidden>Use DDD e número, por exemplo (11) 98765-4321.</p>
+          </div>
+        </div>
+
+        <button class="botao botao--largo" type="submit">Confirmar reserva</button>
+      </form>
+
+      <div class="espera" id="espera-reserva" hidden aria-live="polite">
+        <svg class="chama acesa" viewBox="0 0 1024 1262" aria-hidden="true"><use href="#simbolo"/></svg>
+        <p class="subtitulo">Segurando a sua mesa...</p>
+      </div>
+
+      <div class="confirmado" id="reserva-ok" hidden tabindex="-1">
+        <p class="rotulo">Reserva feita</p>
+        <p class="titulo" id="reserva-ok-texto">Mesa reservada!</p>
+        <p class="abertura" id="reserva-ok-detalhe"></p>
+        <p class="corpo apoio">A confirmação chega no seu WhatsApp.</p>
+        <div><button class="botao" type="button" id="nova-reserva">Fazer outra reserva</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ======================= RODAPÉ ======================= -->
+<footer class="rodape">
+  <svg class="chama-gigante" viewBox="0 0 1024 1262" aria-hidden="true"><use href="#simbolo"/></svg>
+  <div class="dentro">
+    <div class="rodape-grade">
+      <div>
+        <a class="marca" href="#inicio" aria-label="The Crosta, voltar ao início"><svg viewBox="0 0 2048 889" aria-hidden="true"><use href="#logo"/></svg></a>
+      </div>
+      <dl>
+        <div><dt class="rotulo">Endereço</dt><dd>Rua do Forno, 120, Vila Crosta, São Paulo, SP</dd></div>
+        <div><dt class="rotulo">Horário</dt><dd>Todos os dias, das 12h à 0h</dd></div>
+      </dl>
+      <dl>
+        <div><dt class="rotulo">Instagram</dt><dd>@thecrosta</dd></div>
+        <div><dt class="rotulo">WhatsApp</dt><dd>(11) 90000-0000<br><a class="link" href="https://wa.me/?text=Oi%2C%20The%20Crosta!">Falar no WhatsApp</a></dd></div>
+      </dl>
+    </div>
+    <p class="rodape-base corpo">© 2026 The Crosta. Pizzaria artesanal com forno a lenha.</p>
+  </div>
+</footer>
+
+<!-- ======================= JANELA: TAMANHO ======================= -->
+<dialog class="janela" id="janela-tamanho" aria-labelledby="jt-nome">
+  <form class="janela__corpo" id="form-tamanho" method="dialog">
+    <div class="janela__topo">
+      <div><p class="rotulo apoio" id="jt-tipo">Salgada</p><h2 class="subtitulo" id="jt-nome">Marguerita</h2><p class="corpo apoio" id="jt-ing"></p></div>
+      <button class="fechar" type="button" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <fieldset class="opcoes" id="jt-tamanhos"><legend class="rotulo" style="margin-bottom:var(--e2)">Escolha</legend></fieldset>
+    <fieldset class="opcoes opcoes--lado" id="jt-borda">
+      <legend class="rotulo" style="margin-bottom:var(--e2)">Borda recheada · + R$ 9,90</legend>
+      <label class="opcao"><input type="radio" name="borda" value="" checked><b>Sem borda</b></label>
+      <label class="opcao"><input type="radio" name="borda" value="Catupiry"><b>Catupiry</b></label>
+      <label class="opcao"><input type="radio" name="borda" value="Cheddar"><b>Cheddar</b></label>
+    </fieldset>
+    <div class="janela__pe">
+      <div class="contador contador--claro" role="group" aria-label="Quantidade">
+        <button type="button" id="jt-menos" aria-label="Menos uma">−</button>
+        <output id="jt-qtd" aria-live="polite">1</output>
+        <button type="button" id="jt-mais" aria-label="Mais uma">+</button>
+      </div>
+      <button class="botao" type="submit" id="jt-adicionar">Adicionar ao carrinho · R$ 0,00</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ======================= GAVETA: CARRINHO, DADOS, CONFIRMAÇÃO ======================= -->
+<dialog class="gaveta" id="gaveta" aria-labelledby="gv-titulo">
+  <div class="gaveta__dentro">
+    <div class="gaveta__topo">
+      <h2 class="subtitulo" id="gv-titulo">Seu pedido</h2>
+      <button class="fechar" type="button" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+
+    <!-- Passo 1: carrinho -->
+    <div class="gaveta__meio" id="passo-carrinho">
+      <ul id="lista-itens"></ul>
+      <div class="vazio" id="carrinho-vazio">
+        <p class="abertura">Seu carrinho está vazio.</p>
+        <p class="corpo apoio">Escolhe uma pizza no cardápio que a gente acende o forno.</p>
+        <a class="botao" href="#cardapio" data-fechar>Ver o cardápio</a>
+      </div>
+    </div>
+    <div class="gaveta__pe" id="pe-carrinho">
+      <div class="total total--grande"><span>Subtotal</span><span class="preco" id="subtotal">R$ 0,00</span></div>
+      <button class="botao botao--largo" type="button" id="ir-dados">Finalizar pedido</button>
+    </div>
+
+    <!-- Passo 2: dados e pagamento -->
+    <form class="gaveta__meio form-pedido" id="passo-dados" hidden novalidate>
+      <button class="remover" type="button" id="voltar-carrinho">Voltar ao carrinho</button>
+      <fieldset>
+        <legend class="rotulo" style="margin-bottom:var(--e2)">Seus dados</legend>
+        <div class="campo"><label for="p-nome">Nome</label><input class="entrada" id="p-nome" autocomplete="name" required aria-describedby="e-p-nome"><p class="erro-msg" id="e-p-nome" hidden>Diga seu nome.</p></div>
+        <div class="campo"><label for="p-whats">WhatsApp</label><input class="entrada" id="p-whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 98765-4321" required aria-describedby="d-p-whats e-p-whats"><p class="corpo apoio" id="d-p-whats">Pra avisar quando a pizza entrar no forno e sair pra entrega.</p><p class="erro-msg" id="e-p-whats" hidden>Use DDD e número, por exemplo (11) 98765-4321.</p></div>
+      </fieldset>
+      <fieldset class="opcoes">
+        <legend class="rotulo" style="margin-bottom:var(--e2)">Como quer receber?</legend>
+        <label class="opcao"><input type="radio" name="receber" value="entrega" checked><span><b>Entrega</b><span class="apoio">De 35 a 50 minutos</span></span><span class="preco">R$ 6,90</span></label>
+        <label class="opcao"><input type="radio" name="receber" value="retirada"><span><b>Retirada no balcão</b><span class="apoio">Pronta em cerca de 25 minutos</span></span><span class="preco">Grátis</span></label>
+      </fieldset>
+      <fieldset id="endereco">
+        <legend class="rotulo" style="margin-bottom:var(--e2)">Endereço de entrega</legend>
+        <div class="campo"><label for="p-rua">Rua e número</label><input class="entrada" id="p-rua" autocomplete="street-address" required aria-describedby="e-p-rua"><p class="erro-msg" id="e-p-rua" hidden>Diga a rua e o número.</p></div>
+        <div class="duas-col">
+          <div class="campo"><label for="p-bairro">Bairro</label><input class="entrada" id="p-bairro" required aria-describedby="e-p-bairro"><p class="erro-msg" id="e-p-bairro" hidden>Diga o bairro.</p></div>
+          <div class="campo"><label for="p-comp">Complemento (opcional)</label><input class="entrada" id="p-comp" autocomplete="address-line2"></div>
+        </div>
+      </fieldset>
+      <fieldset class="opcoes">
+        <legend class="rotulo" style="margin-bottom:var(--e2)">Pagamento</legend>
+        <label class="opcao"><input type="radio" name="pagar" value="pix" checked><span><b>Pix</b><span class="apoio">O código aparece depois de confirmar</span></span></label>
+        <label class="opcao"><input type="radio" name="pagar" value="cartao"><span><b>Cartão de crédito</b><span class="apoio">Pague agora, direto no site</span></span></label>
+        <label class="opcao"><input type="radio" name="pagar" value="hora"><span><b>Pagar na hora</b><span class="apoio" id="hora-texto">Na entrega, com Pix ou cartão</span></span></label>
+      </fieldset>
+      <fieldset id="cartao" hidden>
+        <legend class="rotulo" style="margin-bottom:var(--e2)">Dados do cartão</legend>
+        <div class="campo"><label for="c-num">Número do cartão</label><input class="entrada" id="c-num" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000" aria-describedby="e-c-num"><p class="erro-msg" id="e-c-num" hidden>Confira o número do cartão.</p></div>
+        <div class="duas-col">
+          <div class="campo"><label for="c-val">Validade</label><input class="entrada" id="c-val" inputmode="numeric" autocomplete="off" placeholder="MM/AA" aria-describedby="e-c-val"><p class="erro-msg" id="e-c-val" hidden>Use MM/AA.</p></div>
+          <div class="campo"><label for="c-cvv">CVV</label><input class="entrada" id="c-cvv" inputmode="numeric" autocomplete="off" placeholder="123" aria-describedby="e-c-cvv"><p class="erro-msg" id="e-c-cvv" hidden>3 ou 4 números.</p></div>
+        </div>
+      </fieldset>
+      <div class="resumo">
+        <div class="total"><span>Pizzas</span><span class="preco" id="r-sub">R$ 0,00</span></div>
+        <div class="total"><span>Entrega</span><span class="preco" id="r-entrega">R$ 6,90</span></div>
+        <div class="total total--grande"><span>Total</span><span class="preco" id="r-total">R$ 0,00</span></div>
+      </div>
+      <button class="botao botao--largo" type="submit" id="pagar">Pagar R$ 0,00</button>
+    </form>
+
+    <!-- Passo 3: processando -->
+    <div class="gaveta__meio espera" id="passo-espera" hidden aria-live="polite">
+      <svg class="chama acesa" viewBox="0 0 1024 1262" aria-hidden="true"><use href="#simbolo"/></svg>
+      <p class="subtitulo">Mandando seu pedido pro forno...</p>
+    </div>
+
+    <!-- Passo 4: confirmação -->
+    <div class="gaveta__meio confirmado" id="passo-ok" hidden tabindex="-1">
+      <p class="rotulo apoio" id="ok-numero">Pedido nº 0000</p>
+      <p class="titulo">Pedido aceito! Já está no forno.</p>
+      <p class="abertura apoio" id="ok-previsao"></p>
+      <ol class="status" id="ok-status"></ol>
+      <p class="corpo">As próximas atualizações chegam no seu WhatsApp.</p>
+      <button class="botao botao--largo" type="button" id="ok-fechar">Voltar ao site</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"><span id="aviso-texto"></span><button class="botao" type="button" id="aviso-ver">Ver carrinho</button></div>
+
+<script>
+/* Ativa animações só quando o script roda. Sem script, tudo aparece. */
+document.documentElement.classList.add('js');
+</script>
+<script>
+(function(){
+'use strict';
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var reduz=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var real=function(v){return 'R$ '+v.toFixed(2).replace('.',',')};
+var BORDA=9.90, ENTREGA=6.90;
+var SELO={salgada:'Salgada',doce:'Doce',burger:'Hambúrguer',batata:'Batata',combo:'Combo',refri:'Refrigerante',suco:'Suco',cha:'Chá'};
+
+/* ---------- Cabeçalho: sem pílula no topo, pílula ao descer ---------- */
+var cab=$('#cabecalho'), abertura=$('#inicio');
+var topoAntes=null,topoPedido=false;
+function marcaTopo(){var t=estaNaAbertura()&&!menu.classList.contains('aberto');if(t!==topoAntes){topoAntes=t;cab.classList.toggle('sobre',t)}}
+window.addEventListener('scroll',function(){if(topoPedido)return;topoPedido=true;requestAnimationFrame(function(){topoPedido=false;marcaTopo()})},{passive:true});
+
+/* Menu no celular */
+var menuBotao=$('.menu-botao'), menu=$('#menu');
+menuBotao.addEventListener('click',function(){
+  var aberto=menu.classList.toggle('aberto');
+  menuBotao.setAttribute('aria-expanded',aberto);
+  menuBotao.textContent=aberto?'Fechar':'Menu';
+  cab.classList.toggle('sobre',!aberto&&estaNaAbertura());
+});
+function fecharMenu(){cab.classList.toggle('sobre',estaNaAbertura());menu.classList.remove('aberto');menuBotao.setAttribute('aria-expanded','false');menuBotao.textContent='Menu'}
+$$('a',menu).forEach(function(a){a.addEventListener('click',fecharMenu)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&menu.classList.contains("aberto")){fecharMenu();menuBotao.focus()}});
+if("IntersectionObserver" in window){
+  var linksMenu=$$("a",menu);
+  var obsM=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){linksMenu.forEach(function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+e.target.id?"true":"false")})}})},{rootMargin:"-45% 0px -50% 0px"});
+  ["inicio","cardapio","como-funciona","novidades","avaliacoes","perguntas","reservas"].forEach(function(id){obsM.observe(document.getElementById(id))});
+}
+function estaNaAbertura(){return window.scrollY<24}
+marcaTopo();
+
+/* ---------- Rabiscos que se desenham ao entrar na tela ---------- */
+var rabiscos=$$('.desenha');
+if(reduz||!('IntersectionObserver' in window)){rabiscos.forEach(function(r){r.classList.add('vivo')})}
+else{
+  var obsR=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vivo');obsR.unobserve(e.target)}})},{threshold:.6});
+  rabiscos.forEach(function(r){if(!r.closest('#passos'))obsR.observe(r)}); /* a trilha dos passos é cuidada junto com os ícones */
+}
+
+/* ---------- Abas do cardápio ---------- */
+var abas=$$('.aba'), tablist=$('.abas');
+tablist.hidden=false;
+function mostraAba(aba,foco){
+  abas.forEach(function(x){
+    var on=x===aba;
+    x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+    document.getElementById(x.getAttribute('aria-controls')).hidden=!on;
+  });
+  if(foco)aba.focus();
+  window.dispatchEvent(new Event('resize'));
+}
+abas.forEach(function(aba,i){
+  aba.addEventListener('click',function(){mostraAba(aba,false)});
+  aba.addEventListener('keydown',function(e){
+    var n=null;
+    if(e.key==='ArrowRight')n=abas[(i+1)%abas.length];
+    else if(e.key==='ArrowLeft')n=abas[(i-1+abas.length)%abas.length];
+    else if(e.key==='Home')n=abas[0];
+    else if(e.key==='End')n=abas[abas.length-1];
+    if(n){e.preventDefault();mostraAba(n,true)}
+  });
+});
+mostraAba(abas[0],false);
+
+/* ---------- Carrosséis do cardápio ---------- */
+$$('.carrossel').forEach(function(c){
+  var trilho=$('.carrossel__trilho',c), setas=$('.carrossel__setas',c), btns=$$('.carrossel__seta',c);
+  function estado(){
+    var max=trilho.scrollWidth-trilho.clientWidth;
+    setas.hidden=max<4;
+    btns[0].disabled=trilho.scrollLeft<=4;
+    btns[1].disabled=trilho.scrollLeft>=max-4;
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var card=$('li',trilho), passo=card?card.getBoundingClientRect().width+24:300;
+    trilho.scrollBy({left:passo*(+b.dataset.dir),behavior:reduz?'auto':'smooth'});
+  })});
+  trilho.addEventListener('scroll',function(){window.requestAnimationFrame(estado)},{passive:true});
+  window.addEventListener('resize',estado);
+  estado();
+});
+
+/* ---------- Feed andando de lado ---------- */
+var trilho=$('#feed-trilho');
+if(!reduz){
+  $$('li.post',trilho).forEach(function(li){var c=li.cloneNode(true);c.setAttribute('aria-hidden','true');trilho.appendChild(c)});
+  trilho.classList.add('corre');
+}
+
+/* ---------- Favoritar pizza ---------- */
+$$('.favorito').forEach(function(b){b.addEventListener('click',function(){
+  var on=b.getAttribute('aria-pressed')!=='true';
+  b.setAttribute('aria-pressed',on);
+  if(on&&!reduz){b.classList.remove('bate');void b.offsetWidth;b.classList.add('bate')}
+})});
+
+/* ---------- Cards aparecem ao descer e somem ao subir ---------- */
+(function(){
+  var soltos=$$('.carrossel, .bento > *, #avaliacoes .balao, #perguntas details');
+  soltos.forEach(function(el){el.classList.add('revela');var irmaos=Array.prototype.indexOf.call(el.parentNode.children,el);el.style.setProperty('--n',irmaos%4)});
+  var todos=soltos;
+  if(reduz||!('IntersectionObserver' in window)){todos.forEach(function(el){el.classList.add('visto')});return}
+  /* Descendo: o card aparece ao entrar por baixo. Subindo: some ao sair por baixo. Quem sai por cima continua visível */
+  var obs=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting)e.target.classList.add('visto');
+    else if(e.boundingClientRect.top>0)e.target.classList.remove('visto');
+  })},{threshold:.12,rootMargin:'0px 0px -10% 0px'});
+  todos.forEach(function(el){obs.observe(el)});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.add('revela-pronto')})}); /* liga o fade só depois da primeira pintura */
+})();
+
+/* ---------- Pausa o que gira sem parar quando está fora da tela ---------- */
+if('IntersectionObserver' in window){var obsLonge=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('longe',!e.isIntersecting)})});['#feed','.dobra'].forEach(function(q){var el=$(q);if(el)obsLonge.observe(el)})}
+
+/* ---------- Ícones de "Como funciona": tocam ao entrar na tela, de novo a cada volta ---------- */
+var passosEl=$('#passos');
+if(reduz||!('IntersectionObserver' in window)){passosEl.classList.add('vivo')}
+else{
+  /* Anima ao entrar; ao sair totalmente da tela, rearma para animar de novo na volta */
+  var trilhaP=passosEl.querySelector('.rabisco');
+  var obsP=new IntersectionObserver(function(es){var e=es[0];
+    if(e.intersectionRatio>=.35){passosEl.classList.add('vivo');if(trilhaP)trilhaP.classList.add('vivo')}
+    else if(!e.isIntersecting){passosEl.classList.remove('vivo');if(trilhaP)trilhaP.classList.remove('vivo')}
+  },{threshold:[0,.35]});
+  obsP.observe(passosEl);
+}
+
+/* =========================================================
+   PEDIDO: tamanho, carrinho, dados, confirmação (simulado)
+   ========================================================= */
+var carrinho=[];
+var jt=$('#janela-tamanho'), jtAtual=null, jtQtd=1;
+
+function abrir(d){if(typeof d.showModal==='function'){d.showModal()}else{d.setAttribute('open','')}}
+function fechar(d){if(typeof d.close==='function'){d.close()}else{d.removeAttribute('open')}}
+$$('[data-fechar]').forEach(function(b){b.addEventListener('click',function(){fechar(b.closest('dialog'))})});
+$$('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d)fechar(d)})});
+
+$$('[data-escolher]').forEach(function(b){b.addEventListener('click',function(){
+  var p=b.closest('[data-opcoes]');
+  jtAtual={id:p.dataset.id,nome:p.dataset.nome||$('.pizza__info .subtitulo',p).textContent,tipo:p.dataset.tipo,ing:p.dataset.ing||$('.pizza__info p',p).textContent,borda:!!p.dataset.borda,
+    op:p.dataset.opcoes.split(';').map(function(o){var x=o.split('|');return {nome:x[0],det:x[1],preco:+x[2]}})};
+  $('#jt-tipo').textContent=SELO[jtAtual.tipo]||'';
+  $('#jt-nome').textContent=jtAtual.nome;
+  $('#jt-ing').textContent=jtAtual.ing;
+  var fs=$('#jt-tamanhos');
+  $$('.opcao',fs).forEach(function(o){o.remove()});
+  var padrao=+p.dataset.padrao||0;
+  jtAtual.op.forEach(function(o,i){
+    var l=document.createElement('label');l.className='opcao';
+    l.innerHTML='<input type="radio" name="tam" value="'+i+'"'+(i===padrao?' checked':'')+'><span><b>'+o.nome+'</b><span class="apoio">'+o.det+'</span></span><span class="preco">'+real(o.preco)+'</span>';
+    fs.appendChild(l);
+  });
+  fs.hidden=jtAtual.op.length<2;
+  $('#jt-borda').hidden=!jtAtual.borda;
+  $('input[name="borda"][value=""]',jt).checked=true;
+  jtQtd=1;atualizaJt();
+  abrir(jt);
+})});
+function precoJt(){
+  var t=+$('input[name="tam"]:checked',jt).value;
+  var borda=jtAtual.borda?$('input[name="borda"]:checked',jt).value:'';
+  var o=jtAtual.op[t];
+  return {t:t,borda:borda,rot:(o.nome+(/^(refri|suco|cha)$/.test(jtAtual.tipo)?' '+o.det:'')).trim(),unit:o.preco+(borda?BORDA:0)};
+}
+function atualizaJt(){
+  var p=precoJt();
+  $('#jt-qtd').textContent=jtQtd;
+  $('#jt-menos').disabled=jtQtd<=1;
+  $('#jt-adicionar').textContent='Adicionar ao carrinho · '+real(p.unit*jtQtd);
+}
+jt.addEventListener('change',atualizaJt);
+$('#jt-menos').addEventListener('click',function(){if(jtQtd>1){jtQtd--;atualizaJt()}});
+$('#jt-mais').addEventListener('click',function(){if(jtQtd<20){jtQtd++;atualizaJt()}});
+$('#form-tamanho').addEventListener('submit',function(e){
+  e.preventDefault();
+  var p=precoJt();
+  var chave=jtAtual.id+'|'+p.t+'|'+p.borda;
+  var achou=carrinho.filter(function(i){return i.chave===chave})[0];
+  if(achou){achou.qtd+=jtQtd}
+  else carrinho.push({chave:chave,nome:jtAtual.nome,tam:p.rot,borda:p.borda,unit:p.unit,qtd:jtQtd});
+  fechar(jt);
+  desenhaCarrinho(true);
+  avisar(jtAtual.nome+(p.rot?' '+p.rot.toLowerCase():'')+' no carrinho.');
+});
+
+/* Aviso rápido */
+var aviso=$('#aviso'), avisoTempo;
+function avisar(t){
+  $('#aviso-texto').textContent=t;
+  aviso.classList.add('mostra');
+  clearTimeout(avisoTempo);avisoTempo=setTimeout(function(){aviso.classList.remove('mostra')},4500);
+}
+$('#aviso-ver').addEventListener('click',function(){aviso.classList.remove('mostra');abrirCarrinho()});
+
+/* Carrinho */
+var gaveta=$('#gaveta');
+function qtdTotal(){return carrinho.reduce(function(s,i){return s+i.qtd},0)}
+function subtotal(){return carrinho.reduce(function(s,i){return s+i.unit*i.qtd},0)}
+function desenhaCarrinho(pulsar){
+  var n=qtdTotal(), conta=$('#conta-carrinho');
+  conta.textContent=n;
+  $('#abrir-carrinho').setAttribute('aria-label','Abrir carrinho, '+n+(n===1?' item':' itens'));
+  if(pulsar&&!reduz){conta.classList.remove('pulsa');void conta.offsetWidth;conta.classList.add('pulsa')}
+  var ul=$('#lista-itens');ul.innerHTML='';
+  carrinho.forEach(function(it,idx){
+    var li=document.createElement('li');li.className='item';
+    li.innerHTML='<div><b>'+it.nome+'</b><p class="corpo apoio">'+it.tam+(it.borda?', borda de '+it.borda.toLowerCase():'')+'</p></div>'+
+      '<span class="preco">'+real(it.unit*it.qtd)+'</span>'+
+      '<div class="item__acoes"><div class="contador contador--claro" role="group" aria-label="Quantidade de '+it.nome+'">'+
+      '<button type="button" data-menos="'+idx+'" aria-label="Menos uma"'+(it.qtd<=1?' disabled':'')+'>−</button><output>'+it.qtd+'</output>'+
+      '<button type="button" data-mais="'+idx+'" aria-label="Mais uma">+</button></div>'+
+      '<button class="remover" type="button" data-remover="'+idx+'">Remover</button></div>';
+    ul.appendChild(li);
+  });
+  $('#carrinho-vazio').hidden=carrinho.length>0;
+  $('#subtotal').textContent=real(subtotal());
+  $('#ir-dados').disabled=carrinho.length===0;
+}
+$('#lista-itens').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.menos){carrinho[+b.dataset.menos].qtd--}
+  else if(b.dataset.mais){carrinho[+b.dataset.mais].qtd++}
+  else if(b.dataset.remover){carrinho.splice(+b.dataset.remover,1)}
+  desenhaCarrinho(false);
+  var foco=$('#lista-itens button')||$('#carrinho-vazio .botao');if(foco)foco.focus();
+});
+function passo(nome){
+  ['carrinho','dados','espera','ok'].forEach(function(p){$('#passo-'+p).hidden=p!==nome});
+  $('#pe-carrinho').hidden=nome!=='carrinho';
+}
+function abrirCarrinho(){passo('carrinho');desenhaCarrinho(false);abrir(gaveta)}
+$('#abrir-carrinho').addEventListener('click',abrirCarrinho);
+$('#carrinho-vazio .botao').addEventListener('click',function(){fechar(gaveta)});
+$('#ir-dados').addEventListener('click',function(){passo('dados');atualizaResumo();$('#p-nome').focus()});
+$('#voltar-carrinho').addEventListener('click',function(){passo('carrinho')});
+
+/* Dados e pagamento */
+var formP=$('#passo-dados');
+function valor(n){return (formP.querySelector('input[name="'+n+'"]:checked')||{}).value}
+function atualizaResumo(){
+  var entrega=valor('receber')==='entrega', pag=valor('pagar');
+  $('#endereco').hidden=!entrega;
+  $('#cartao').hidden=pag!=='cartao';
+  $('#hora-texto').textContent=entrega?'Na entrega, com Pix ou cartão':'Na retirada, com Pix ou cartão';
+  var tot=subtotal()+(entrega?ENTREGA:0);
+  $('#r-sub').textContent=real(subtotal());
+  $('#r-entrega').textContent=entrega?real(ENTREGA):'Grátis';
+  $('#r-total').textContent=real(tot);
+  $('#pagar').textContent=pag==='hora'?'Confirmar pedido · '+real(tot):'Pagar '+real(tot);
+}
+formP.addEventListener('change',atualizaResumo);
+
+function marca(input,erro,ok){
+  input.setAttribute('aria-invalid',!ok);
+  $('#'+erro).hidden=ok;
+  return ok;
+}
+function soNumeros(v){return v.replace(/\D/g,'')}
+/* Validação ao sair do campo (só depois de a pessoa digitar algo) */
+var REGRAS={
+  "p-nome":["e-p-nome",function(v){return v.trim().length>1}],
+  "p-whats":["e-p-whats",function(v){return soNumeros(v).length>=10}],
+  "p-rua":["e-p-rua",function(v){return v.trim().length>3}],
+  "p-bairro":["e-p-bairro",function(v){return v.trim().length>1}],
+  "c-num":["e-c-num",function(v){return soNumeros(v).length>=13}],
+  "c-val":["e-c-val",function(v){return /^(0[1-9]|1[0-2])\/?\d{2}$/.test(v.trim())}],
+  "c-cvv":["e-c-cvv",function(v){return /^\d{3,4}$/.test(v.trim())}],
+  "r-nome":["erro-r-nome",function(v){return v.trim().length>1}],
+  "r-whats":["erro-r-whats",function(v){return soNumeros(v).length>=10}]
+};
+Object.keys(REGRAS).forEach(function(id){
+  var el=document.getElementById(id),r=REGRAS[id];
+  el.addEventListener("blur",function(){if(el.value!==""||el.getAttribute("aria-invalid")==="true")marca(el,r[0],r[1](el.value))});
+  el.addEventListener("input",function(){if(el.getAttribute("aria-invalid")==="true"&&r[1](el.value))marca(el,r[0],true)});
+});
+function validaPedido(){
+  var primeiro=null, checa=function(id,erro,ok){if(!marca($('#'+id),erro,ok)&&!primeiro)primeiro=$('#'+id)};
+  checa('p-nome','e-p-nome',$('#p-nome').value.trim().length>1);
+  checa('p-whats','e-p-whats',soNumeros($('#p-whats').value).length>=10);
+  if(valor('receber')==='entrega'){
+    checa('p-rua','e-p-rua',$('#p-rua').value.trim().length>3);
+    checa('p-bairro','e-p-bairro',$('#p-bairro').value.trim().length>1);
+  }
+  if(valor('pagar')==='cartao'){
+    checa('c-num','e-c-num',soNumeros($('#c-num').value).length>=13);
+    checa('c-val','e-c-val',/^(0[1-9]|1[0-2])\/?\d{2}$/.test($('#c-val').value.trim()));
+    checa('c-cvv','e-c-cvv',/^\d{3,4}$/.test($('#c-cvv').value.trim()));
+  }
+  if(primeiro)primeiro.focus();
+  return !primeiro;
+}
+formP.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!validaPedido())return;
+  var entrega=valor('receber')==='entrega';
+  $('#c-num').value='';$('#c-val').value='';$('#c-cvv').value=''; /* nada é guardado */
+  passo('espera');
+  setTimeout(function(){
+    var agora=new Date(), min=entrega?[35,50]:[25,25];
+    var h=function(m){var d=new Date(agora.getTime()+m*60000);return d.getHours()+'h'+String(d.getMinutes()).padStart(2,'0')};
+    $('#ok-numero').textContent='Pedido nº '+(1000+Math.floor(Math.random()*9000));
+    $('#ok-previsao').textContent=entrega?'Chega entre '+h(min[0])+' e '+h(min[1])+'.':'Fica pronta por volta das '+h(min[0])+'.';
+    var etapas=entrega?['Aceito','No forno','Saiu pra entrega','Entregue']:['Aceito','No forno','Pronta pra retirar','Retirada'];
+    $('#ok-status').innerHTML=etapas.map(function(t,i){return '<li class="'+(i===0?'feito':i===1?'agora':'')+'">'+t+(i===1?'<span class="so-leitor"> (agora)</span>':'')+'</li>'}).join('');
+    carrinho=[];desenhaCarrinho(false);
+    passo('ok');$('#passo-ok').focus();
+  },reduz?600:1800);
+});
+$('#ok-fechar').addEventListener('click',function(){fechar(gaveta);formP.reset();atualizaResumo()});
+
+/* =========================================================
+   RESERVA (simulada)
+   ========================================================= */
+var MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+var hoje=new Date();hoje.setHours(0,0,0,0);
+var mesVisto=new Date(hoje.getFullYear(),hoje.getMonth(),1);
+var limite=new Date(hoje.getFullYear(),hoje.getMonth()+2,1);
+var diaSel=null, pessoas=2;
+var CIRCULO='<svg class="rabisco desenha vivo" viewBox="0 0 60 60" aria-hidden="true"><path style="--comp:200" d="M31 5 C 47 4, 57 16, 56 30 C 55 45, 43 56, 29 55 C 14 54, 4 43, 5 29 C 6 15, 18 5, 36 8"/></svg>';
+function lotado(d){ /* dias cheios simulados: alguns fins de semana */
+  var dow=d.getDay();
+  return (dow===5||dow===6)&&((d.getDate()*7+d.getMonth())%3===0);
+}
+function desenhaCal(){
+  var g=$('#cal-dias');g.innerHTML='';
+  $('#mes-nome').textContent=MESES[mesVisto.getMonth()]+' '+mesVisto.getFullYear();
+  $('#mes-antes').disabled=mesVisto<=new Date(hoje.getFullYear(),hoje.getMonth(),1);
+  $('#mes-depois').disabled=mesVisto>=limite;
+  var ini=mesVisto.getDay(), dias=new Date(mesVisto.getFullYear(),mesVisto.getMonth()+1,0).getDate();
+  for(var i=0;i<ini;i++){var v=document.createElement('span');v.className='dia vazio';g.appendChild(v)}
+  for(var n=1;n<=dias;n++){
+    var d=new Date(mesVisto.getFullYear(),mesVisto.getMonth(),n), b=document.createElement('button');
+    b.type='button';b.className='dia';b.textContent=n;
+    var nome=n+' de '+MESES[d.getMonth()].toLowerCase(), estado='';
+    if(d<hoje){b.classList.add('passado');b.disabled=true;estado=', já passou'}
+    else if(d.getDay()===1||d.getDay()===2){b.classList.add('fechado');b.disabled=true;estado=', reservas fechadas'}
+    else if(lotado(d)){b.classList.add('lotado');b.disabled=true;estado=', lotado'}
+    if(diaSel&&d.getTime()===diaSel.getTime()){b.setAttribute('aria-pressed','true');b.insertAdjacentHTML('beforeend',CIRCULO)}
+    else if(!b.disabled)b.setAttribute('aria-pressed','false');
+    b.setAttribute('aria-label',nome+estado);
+    b.dataset.t=d.getTime();
+    g.appendChild(b);
+  }
+}
+$('#cal-dias').addEventListener('click',function(e){
+  var b=e.target.closest('.dia');if(!b||b.disabled)return;
+  diaSel=new Date(+b.dataset.t);
+  $('#erro-dia').hidden=true;
+  desenhaCal();desenhaHorarios();
+  var novo=$('.dia[aria-pressed="true"]');if(novo)novo.focus();
+});
+$('#mes-antes').addEventListener('click',function(){mesVisto=new Date(mesVisto.getFullYear(),mesVisto.getMonth()-1,1);desenhaCal()});
+$('#mes-depois').addEventListener('click',function(){mesVisto=new Date(mesVisto.getFullYear(),mesVisto.getMonth()+1,1);desenhaCal()});
+
+function desenhaHorarios(){
+  var h=$('#horarios'), marcado=(h.querySelector('input:checked')||{}).value;h.innerHTML='';
+  var agora=new Date();
+  $('#dia-escolhido').textContent=diaSel?'· '+diaSel.getDate()+'/'+String(diaSel.getMonth()+1).padStart(2,'0'):'';
+  for(var m=12*60;m<=22*60+30;m+=30){
+    var rot=Math.floor(m/60)+'h'+(m%60?'30':'');
+    var passou=diaSel&&diaSel.getTime()===hoje.getTime()&&(m<=agora.getHours()*60+agora.getMinutes()+60);
+    var l=document.createElement('label');l.className='chip';
+    l.innerHTML='<input type="radio" name="hora" value="'+rot+'"'+(passou?' disabled':'')+(marcado===rot&&!passou?' checked':'')+'><span>'+rot+'</span>';
+    h.appendChild(l);
+  }
+}
+$('#horarios').addEventListener('change',function(){$('#erro-hora').hidden=true});
+function desenhaPessoas(){
+  $('#pessoas').textContent=pessoas;
+  $('#pessoas-menos').disabled=pessoas<=1;
+  $('#pessoas-mais').disabled=pessoas>=12;
+}
+$('#pessoas-menos').addEventListener('click',function(){if(pessoas>1){pessoas--;desenhaPessoas()}});
+$('#pessoas-mais').addEventListener('click',function(){if(pessoas<12){pessoas++;desenhaPessoas()}});
+
+$('#form-reserva').addEventListener('submit',function(e){
+  e.preventDefault();
+  var primeiro=null;
+  if(!diaSel){$('#erro-dia').hidden=false;primeiro=primeiro||$('button.dia:not([disabled])')}
+  var hora=($('#horarios input:checked')||{}).value;
+  if(!hora){$('#erro-hora').hidden=false;primeiro=primeiro||$('#horarios input:not(:disabled)')}
+  if(!marca($('#r-nome'),'erro-r-nome',$('#r-nome').value.trim().length>1))primeiro=primeiro||$('#r-nome');
+  if(!marca($('#r-whats'),'erro-r-whats',soNumeros($('#r-whats').value).length>=10))primeiro=primeiro||$('#r-whats');
+  if(primeiro){primeiro.focus();return}
+  $('#form-reserva').hidden=true;$('#espera-reserva').hidden=false;
+  setTimeout(function(){
+    $('#espera-reserva').hidden=true;
+    $('#reserva-ok-detalhe').textContent='Te esperamos dia '+String(diaSel.getDate()).padStart(2,'0')+'/'+String(diaSel.getMonth()+1).padStart(2,'0')+' às '+hora+', para '+pessoas+(pessoas===1?' pessoa.':' pessoas.');
+    var ok=$('#reserva-ok');ok.hidden=false;ok.focus();
+  },reduz?600:1800);
+});
+$('#nova-reserva').addEventListener('click',function(){
+  diaSel=null;pessoas=2;$('#form-reserva').reset();
+  $('#reserva-ok').hidden=true;$('#form-reserva').hidden=false;
+  desenhaCal();desenhaHorarios();desenhaPessoas();
+  $('button.dia:not([disabled])').focus();
+});
+
+desenhaCal();desenhaHorarios();desenhaPessoas();desenhaCarrinho(false);atualizaResumo();
+})();
+</script>
+</body>
+</html>
