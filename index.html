@@ -181,13 +181,25 @@ section{scroll-margin-top:var(--cabeca)}
 /* =========================================================
    ABERTURA
    ========================================================= */
-.abertura-secao{--raio-dobra:40px;--giro:112px;--folga:14px;--canto:24px;--dobra-l:calc(var(--giro) + 2 * var(--folga));--dobra-a:calc(var(--dobra-l) / 2 + 10px);position:relative;z-index:1;min-height:calc(100dvh + var(--e8));display:flex;background:var(--carvao);color:var(--papel);border-radius:0 0 var(--raio-dobra) var(--raio-dobra)}
+.abertura-secao{--raio-dobra:40px;--giro:112px;--folga:14px;--canto:24px;--dobra-l:calc(var(--giro) + 2 * var(--folga));--dobra-a:calc(var(--dobra-l) / 2 + var(--canto));position:relative;z-index:1;min-height:calc(100dvh + var(--e8));display:flex;background:var(--carvao);color:var(--papel);border-radius:0 0 var(--raio-dobra) var(--raio-dobra)}
 .abertura-secao .foto-palco{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
 /* A voltinha que desce no meio: fundo redondo que acompanha o círculo, cantos côncavos ligando à borda */
 .dobra{position:absolute;left:50%;top:calc(100% - 1px);width:var(--dobra-l);height:var(--dobra-a);transform:translateX(-50%);background:var(--carvao);border-radius:0 0 calc(var(--dobra-l) / 2) calc(var(--dobra-l) / 2)}
 .dobra::before,.dobra::after{content:"";position:absolute;top:0;width:var(--canto);height:var(--canto)}
 .dobra::before{right:calc(100% - 1px);background:radial-gradient(circle at 0 100%,transparent calc(var(--canto) - .5px),var(--carvao) var(--canto))}
 .dobra::after{left:calc(100% - 1px);background:radial-gradient(circle at 100% 100%,transparent calc(var(--canto) - .5px),var(--carvao) var(--canto))}
+/* O vídeo desce até o fim da voltinha: a mídia passa da abertura e uma máscara recorta o formato (laterais arredondadas, voltinha e cantos côncavos) */
+@supports ((mask-image:linear-gradient(#000,#000)) or (-webkit-mask-image:linear-gradient(#000,#000))){
+  .abertura-secao .foto-palco{--R:var(--raio-dobra);--L:var(--dobra-l);--C:var(--canto);--M:calc(var(--dobra-a) - 1px);bottom:calc(var(--M) * -1);border-radius:0;
+    -webkit-mask-image:linear-gradient(#000,#000),linear-gradient(#000,#000),radial-gradient(circle at 100% 0,#000 calc(var(--R) - .5px),transparent var(--R)),radial-gradient(circle at 0 0,#000 calc(var(--R) - .5px),transparent var(--R)),radial-gradient(circle at 50% 50%,#000 calc(var(--L) / 2 - .5px),transparent calc(var(--L) / 2)),linear-gradient(#000,#000),radial-gradient(circle at 0 100%,transparent calc(var(--C) - .5px),#000 var(--C)),radial-gradient(circle at 100% 100%,transparent calc(var(--C) - .5px),#000 var(--C));mask-image:linear-gradient(#000,#000),linear-gradient(#000,#000),radial-gradient(circle at 100% 0,#000 calc(var(--R) - .5px),transparent var(--R)),radial-gradient(circle at 0 0,#000 calc(var(--R) - .5px),transparent var(--R)),radial-gradient(circle at 50% 50%,#000 calc(var(--L) / 2 - .5px),transparent calc(var(--L) / 2)),linear-gradient(#000,#000),radial-gradient(circle at 0 100%,transparent calc(var(--C) - .5px),#000 var(--C)),radial-gradient(circle at 100% 100%,transparent calc(var(--C) - .5px),#000 var(--C));
+    -webkit-mask-position:0 0,left 50% bottom var(--M),left 0 bottom var(--M),right 0 bottom var(--M),left 50% bottom 0,left 50% bottom calc(var(--L) / 2),left calc(50% - var(--L) / 2 - var(--C) / 2) bottom calc(var(--M) - var(--C)),left calc(50% + var(--L) / 2 + var(--C) / 2) bottom calc(var(--M) - var(--C));mask-position:0 0,left 50% bottom var(--M),left 0 bottom var(--M),right 0 bottom var(--M),left 50% bottom 0,left 50% bottom calc(var(--L) / 2),left calc(50% - var(--L) / 2 - var(--C) / 2) bottom calc(var(--M) - var(--C)),left calc(50% + var(--L) / 2 + var(--C) / 2) bottom calc(var(--M) - var(--C));
+    -webkit-mask-size:100% calc(100% - var(--M) - var(--R) + 1px),calc(100% - 2 * var(--R)) calc(var(--R) + 1px),var(--R) var(--R),var(--R) var(--R),var(--L) var(--L),var(--L) calc(var(--M) - var(--L) / 2 + 2px),var(--C) calc(var(--C) + 1px),var(--C) calc(var(--C) + 1px);mask-size:100% calc(100% - var(--M) - var(--R) + 1px),calc(100% - 2 * var(--R)) calc(var(--R) + 1px),var(--R) var(--R),var(--R) var(--R),var(--L) var(--L),var(--L) calc(var(--M) - var(--L) / 2 + 2px),var(--C) calc(var(--C) + 1px),var(--C) calc(var(--C) + 1px);
+    -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+  .abertura-secao{background:transparent}
+  .abertura-secao .foto-palco{background:var(--carvao)} /* o fundo escuro fica dentro do recorte, sem fio nos cantos */
+  .dobra{background:transparent}
+  .dobra::before,.dobra::after{display:none}
+}
 /* O círculo da marca, inteiro dentro da parte preta e no mesmo centro da curva */
 .giro{position:absolute;left:50%;top:calc(var(--dobra-a) - var(--dobra-l) / 2 - var(--giro) / 2);display:grid;place-items:center;width:var(--giro);height:var(--giro);border-radius:50%;background:var(--carvao);color:var(--papel);box-shadow:0 0 0 1px var(--fio-claro);transform:translateX(-50%);transition:transform var(--estado) var(--curva)}
 .giro__texto{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -199,9 +211,13 @@ section{scroll-margin-top:var(--cabeca)}
 @media (hover:hover){.giro:hover{transform:translateX(-50%) scale(1.05)}}
 @media (prefers-reduced-motion:reduce){.js .giro__texto{animation:none}}
 @media (max-width:700px){.abertura-secao{--raio-dobra:24px;--giro:92px;--folga:12px;--canto:20px}}
-.secao.secao--apos-dobra{padding-top:calc(var(--secao) + 80px)} /* altura que a voltinha desce */
-@media (max-width:700px){.secao.secao--apos-dobra{padding-top:calc(var(--secao) + 68px)}}
-.abertura-secao .foto-palco::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,26,26,.55) 0%,rgba(26,26,26,0) 55%)} /* véu para o texto sobre a foto */
+.secao.secao--apos-dobra{padding-top:calc(var(--secao) + 94px)} /* altura que a voltinha desce */
+@media (max-width:700px){.secao.secao--apos-dobra{padding-top:calc(var(--secao) + 78px)}}
+.abertura-secao .foto-palco::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,26,26,.6) 0%,rgba(26,26,26,0) 30%),linear-gradient(90deg,rgba(26,26,26,.9) 0%,rgba(26,26,26,.78) 38%,rgba(26,26,26,.35) 60%,rgba(26,26,26,.05) 82%)} /* véu: topo para o menu, esquerda para o título */
+.abertura-capa,.abertura-capa img,.abertura-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.abertura-video{opacity:0;transition:opacity 600ms var(--curva)}
+.abertura-video.tocando{opacity:1}
+@media (max-width:700px){.abertura-secao .foto-palco::after{background:linear-gradient(180deg,rgba(26,26,26,.82) 0%,rgba(26,26,26,.62) 50%,rgba(26,26,26,.2) 85%,rgba(26,26,26,0) 100%)}}
 .abertura-secao .foto-palco .reserva-foto{position:absolute;inset:0;border-radius:0;background:var(--carvao)}
 .abertura-secao .reserva-foto::before{inset:var(--e5);top:96px;border-color:rgba(244,235,225,.22)}
 .abertura-secao .reserva-foto__rotulo{left:auto;right:calc(var(--margem));bottom:var(--e6);max-width:360px;color:rgba(244,235,225,.78);text-align:right}
@@ -274,16 +290,16 @@ section{scroll-margin-top:var(--cabeca)}
 .abas{display:flex;gap:var(--e4);margin:0 calc(var(--margem) * -1) var(--e7);padding:var(--e1) var(--margem);overflow-x:auto;scrollbar-width:none}
 .abas::-webkit-scrollbar{display:none}
 .aba{flex:none;display:grid;justify-items:center;gap:var(--e3);width:132px;padding:var(--e2) 0;border:0;background:transparent;color:var(--tinta);transition:transform var(--rapido) var(--curva)}
-.aba__foto{display:grid;place-items:center;width:112px;height:112px;border-radius:50%;background:var(--branco);box-shadow:var(--sombra-leve),0 0 0 3px transparent;transition:box-shadow var(--estado) var(--curva),transform var(--estado) var(--curva)}
-.aba__reserva{display:grid;place-items:center;width:88px;height:88px;padding:var(--e2);border-radius:50%;background:var(--kraft);border:1px dashed rgba(84,74,65,.35);color:var(--apoio);font-size:11px;line-height:1.25;text-align:center}
+.aba__foto{display:grid;place-items:center;width:112px;height:112px;overflow:hidden;border-radius:50%;background:var(--branco);box-shadow:var(--sombra-leve),0 0 0 3px transparent;transition:box-shadow var(--estado) var(--curva),transform var(--estado) var(--curva)}
+.aba__img{width:100%;height:100%;object-fit:cover;transition:transform var(--estado) var(--curva)}
 .aba__nome{font-weight:var(--p-forte);font-size:var(--t-corpo);line-height:1.3;text-align:center}
 .aba[aria-selected="true"] .aba__foto{box-shadow:var(--sombra-leve),0 0 0 3px var(--acao)}
 .aba[aria-selected="true"] .aba__nome{color:var(--acao-sobre)}
 .aba:active{transform:scale(.97)}
 .aba:focus-visible{outline:none}
 .aba:focus-visible .aba__foto{outline:3px solid var(--foco);outline-offset:6px}
-@media (max-width:700px){.aba{width:96px}.aba__foto{width:84px;height:84px}.aba__reserva{width:66px;height:66px;font-size:9px}}
-@media (hover:hover){.aba:not([aria-selected="true"]):hover .aba__foto{transform:translateY(-2px)}}
+@media (max-width:700px){.aba{width:96px}.aba__foto{width:84px;height:84px}}
+@media (hover:hover){.aba:not([aria-selected="true"]):hover .aba__foto{transform:translateY(-2px)}.aba:hover .aba__img{transform:scale(1.06)}}
 .cardapio-blocos{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--e8)}
 .painel{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--e8);min-width:0}
 .js .painel:not([hidden]){animation:entrar var(--entra) var(--curva)}
@@ -347,12 +363,40 @@ section{scroll-margin-top:var(--cabeca)}
 .laranja{background:var(--acao);color:var(--branco)}
 #como-funciona{position:relative;overflow:hidden;border-radius:40px}
 #como-funciona > .dentro{position:relative;z-index:1}
-/* Área da foto de fundo do bloco laranja: fica por trás dos ícones e do texto */
-.fundo-foto{position:absolute;inset:0;z-index:0;pointer-events:none}
-.fundo-foto::before{content:"";position:absolute;inset:var(--e4);border:1px dashed rgba(255,255,255,.45);border-radius:28px}
-.fundo-foto .reserva-foto__rotulo{left:auto;right:calc(var(--margem));bottom:auto;top:50%;transform:translateY(-50%);max-width:300px;text-align:right;color:rgba(255,255,255,.85)}
-.fundo-foto .reserva-foto__rotulo .rotulo{color:var(--branco)}
-@media (max-width:700px){#como-funciona{border-radius:24px}.fundo-foto::before{border-radius:16px}.fundo-foto .reserva-foto__rotulo{left:var(--margem);text-align:left;top:auto;transform:none;bottom:var(--e5)}}
+/* Imagem "Do pedido à mordida" (fundo transparente): no computador, passos empilhados à esquerda e a imagem grande à direita */
+.peca-pedido{margin:var(--e6) auto 0;width:min(100%,600px);pointer-events:none}
+.peca-pedido img{display:block;width:100%;height:auto}
+@media (min-width:900px){
+  #como-funciona > .dentro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--e7);align-items:center}
+  #como-funciona .titulo{grid-column:1/-1}
+  .peca-pedido{width:100%;max-width:640px;margin:var(--e5) 0 0 auto}
+}
+/* Passos em coluna: ícone menor, número e texto ao lado. Uma linha liga 1, 2 e 3 e vai carregando de cima para baixo junto com as animações */
+#como-funciona .passos{--icone:84px;--num:48px;--vao:var(--e4);--g:var(--e6);max-width:none;margin-top:var(--e7)}
+#como-funciona .passos .rabisco{display:none}
+#como-funciona .passos-lista{position:relative;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;gap:var(--g)}
+#como-funciona .passo{grid-template-columns:calc(var(--icone) * 1.25) var(--num) minmax(0,1fr);grid-template-rows:auto auto;column-gap:var(--vao);row-gap:var(--e1);align-items:center}
+#como-funciona .passo__icone{grid-column:1;grid-row:1/3}
+#como-funciona .passo__num{grid-column:2;grid-row:1/3;position:relative;z-index:1;width:var(--num);height:var(--num);margin:0;font-size:var(--t-abertura)}
+#como-funciona .passo h3{grid-column:3;grid-row:1;align-self:end}
+#como-funciona .passo p{grid-column:3;grid-row:2;align-self:start;max-width:24em}
+#como-funciona .passos-lista::before,#como-funciona .passos-lista::after{content:"";position:absolute;left:calc(var(--icone) * 1.25 + var(--vao) + var(--num) / 2 - 1px);width:2px;top:calc((100% - 2 * var(--g)) / 6);bottom:calc((100% - 2 * var(--g)) / 6);border-radius:2px}
+#como-funciona .passos-lista::before{background:rgba(255,255,255,.3)}
+#como-funciona .passos-lista::after{background:var(--papel);transform-origin:top}
+.js #como-funciona .passos:not(.vivo) .passos-lista::after{transform:scaleY(0)}
+.js #como-funciona .passos.vivo .passos-lista::after{animation:carregar 3350ms linear both}
+@keyframes carregar{0%{transform:scaleY(0)}44.8%{transform:scaleY(.5)}100%{transform:scaleY(1)}} /* chega no 2 em 1,5s e no 3 em 3,35s, junto com os ícones */
+/* número começa vazado e acende quando a linha chega nele */
+.js #como-funciona .passos:not(.vivo) .passo__num{background:var(--acao);color:var(--papel);box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.js #como-funciona .passos.vivo .passo__num{animation:acender-num 300ms var(--curva) var(--d) both}
+@keyframes acender-num{from{background:var(--acao);color:var(--papel);box-shadow:inset 0 0 0 2px rgba(255,255,255,.5);transform:scale(.85)}to{background:var(--papel);color:var(--acao);box-shadow:inset 0 0 0 2px transparent;transform:none}}
+@media (max-width:600px){
+  #como-funciona .passos{--icone:56px;--num:40px;--vao:var(--e3);--g:var(--e5)}
+  #como-funciona .passo h3{font-size:var(--t-abertura)}
+  #como-funciona .passo p{font-size:var(--t-corpo)}
+}
+@media (prefers-reduced-motion:reduce){#como-funciona .passo__num{animation-delay:0s!important}}
+@media (max-width:700px){#como-funciona{border-radius:24px}.peca-pedido{margin-top:var(--e5)}}
 .passos{--icone:120px;position:relative;margin-top:var(--e8);max-width:940px} /* passos juntos à esquerda, a direita fica livre para a foto */
 .passos-lista{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr);gap:var(--e5)}
 .passos-lista>li:nth-child(3) p{max-width:20em} /* título em uma linha, texto em duas */
@@ -416,6 +460,8 @@ section{scroll-margin-top:var(--cabeca)}
 .bento > *{border-radius:var(--raio-janela);overflow:hidden}
 .bento .reserva-foto{border-radius:var(--raio-janela)}
 .bento__a{grid-column:1/8;grid-row:1/3}
+.bento__foto{position:relative;background:var(--kraft)}
+.bento__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .bento__combo{grid-column:8/13;grid-row:1}
 .bento__promo{grid-column:8/13;grid-row:2}
 .bento__novo{grid-column:1/13;grid-row:3;min-height:400px}
@@ -439,7 +485,7 @@ section{scroll-margin-top:var(--cabeca)}
 @media (max-width:900px){
   .bento{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
   .bento > *{grid-column:1;grid-row:auto}
-  .bento__a{aspect-ratio:4/3}
+  .bento__a{aspect-ratio:4/5}
   .bento__pilar{min-height:360px}
   .bento__novo{min-height:540px;align-items:flex-end}
   .bento__pilar .reserva-foto__rotulo .corpo{display:none}
@@ -701,21 +747,11 @@ dialog::backdrop{background:rgba(26,26,26,.55)}
 <!-- ======================= ABERTURA ======================= -->
 <section class="abertura-secao" id="inicio" aria-labelledby="titulo-abertura">
   <div class="foto-palco">
-    <div class="reserva-foto" role="img" aria-label="Área reservada para a foto da mordida com flash">
-      <div class="reserva-foto__rotulo">
-        <span class="rotulo">Área de foto · Mordida com flash</span>
-        <span class="corpo">Tela cheia: 16:9 no computador, 4:5 no celular. Rosto cortado no nariz, boné da marca, queijo puxando no centro. Lado esquerdo livre para o título.</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="anotacao" aria-hidden="true">
-    <svg class="rabisco desenha" viewBox="0 0 200 120">
-      <path style="--comp:560" d="M38 70 C 30 40, 80 22, 130 26 C 176 30, 190 64, 160 86 C 128 106, 60 106, 42 84 C 34 74, 40 58, 56 48"/>
-      <path style="--comp:90" d="M168 30 C 176 18, 184 10, 194 2"/>
-      <path style="--comp:40" d="M184 3 L 194 2 L 193 13"/>
-    </svg>
-    <span class="nota">Queijo puxando</span>
+    <picture class="abertura-capa">
+      <source media="(max-width:700px)" srcset="imagens/hero-capa-mobile.jpg">
+      <img src="imagens/hero-capa-desktop.jpg" alt="Pizza artesanal saindo quente, com queijo derretido e fumaça" width="1280" height="720" fetchpriority="high">
+    </picture>
+    <video class="abertura-video" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
   </div>
 
   <div class="dentro">
@@ -752,10 +788,10 @@ dialog::backdrop{background:rgba(26,26,26,.55)}
     
 
     <div class="abas" role="tablist" aria-label="Categorias do cardápio" hidden>
-      <button class="aba" type="button" role="tab" id="aba-pizzas" aria-controls="painel-pizzas" aria-selected="true" tabindex="0"><span class="aba__foto" aria-hidden="true"><span class="aba__reserva">Foto · 1:1<br>Pizza inteira de cima</span></span><span class="aba__nome">Pizzas</span></button>
-      <button class="aba" type="button" role="tab" id="aba-hamburgueres" aria-controls="painel-hamburgueres" aria-selected="false" tabindex="-1"><span class="aba__foto" aria-hidden="true"><span class="aba__reserva">Foto · 1:1<br>Hambúrguer de frente</span></span><span class="aba__nome">Hambúrgueres</span></button>
-      <button class="aba" type="button" role="tab" id="aba-batatas" aria-controls="painel-batatas" aria-selected="false" tabindex="-1"><span class="aba__foto" aria-hidden="true"><span class="aba__reserva">Foto · 1:1<br>Batata no papel kraft</span></span><span class="aba__nome">Batatas e combos</span></button>
-      <button class="aba" type="button" role="tab" id="aba-bebidas" aria-controls="painel-bebidas" aria-selected="false" tabindex="-1"><span class="aba__foto" aria-hidden="true"><span class="aba__reserva">Foto · 1:1<br>Lata e copo gelados</span></span><span class="aba__nome">Bebidas</span></button>
+      <button class="aba" type="button" role="tab" id="aba-pizzas" aria-controls="painel-pizzas" aria-selected="true" tabindex="0"><span class="aba__foto" aria-hidden="true"><img class="aba__img" src="imagens/categoria-pizza.jpg" alt="" width="320" height="320" loading="lazy" decoding="async"></span><span class="aba__nome">Pizzas</span></button>
+      <button class="aba" type="button" role="tab" id="aba-hamburgueres" aria-controls="painel-hamburgueres" aria-selected="false" tabindex="-1"><span class="aba__foto" aria-hidden="true"><img class="aba__img" src="imagens/categoria-hamburguer.jpg" alt="" width="320" height="320" loading="lazy" decoding="async"></span><span class="aba__nome">Hambúrgueres</span></button>
+      <button class="aba" type="button" role="tab" id="aba-batatas" aria-controls="painel-batatas" aria-selected="false" tabindex="-1"><span class="aba__foto" aria-hidden="true"><img class="aba__img" src="imagens/categoria-batata.jpg" alt="" width="320" height="320" loading="lazy" decoding="async"></span><span class="aba__nome">Batatas</span></button>
+      <button class="aba" type="button" role="tab" id="aba-bebidas" aria-controls="painel-bebidas" aria-selected="false" tabindex="-1"><span class="aba__foto" aria-hidden="true"><img class="aba__img" src="imagens/categoria-bebida.jpg" alt="" width="320" height="320" loading="lazy" decoding="async"></span><span class="aba__nome">Bebidas</span></button>
     </div>
     <div class="cardapio-blocos">
       <div class="painel" role="tabpanel" id="painel-pizzas" aria-labelledby="aba-pizzas">
@@ -978,53 +1014,6 @@ dialog::backdrop{background:rgba(26,26,26,.55)}
           </li>
           </ul>
         </div>
-        <div class="carrossel" id="combos">
-          <div class="carrossel__topo">
-            <h3 class="subtitulo carrossel__titulo" id="combos-titulo">Combos</h3>
-            <div class="carrossel__setas" hidden>
-              <button class="carrossel__seta" type="button" data-dir="-1" aria-label="Voltar em Combos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-              <button class="carrossel__seta" type="button" data-dir="1" aria-label="Avançar em Combos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-            </div>
-          </div>
-          <ul class="carrossel__trilho" tabindex="0" aria-labelledby="combos-titulo">
-          <li class="pizza" data-id="combo-classico" data-tipo="combo" data-opcoes="||44.9" data-padrao="0">
-            <div class="pizza__foto">
-              <span class="selo rotulo">Combo</span>
-              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Combo Clássico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
-              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Combo Clássico"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Hambúrguer, batata e lata juntos na bandeja.</span></div></div>
-            </div>
-            <div class="pizza__info"><h4 class="subtitulo">Combo Clássico</h4><p class="corpo apoio">Crosta Clássico simples, batata frita M e refrigerante lata.</p></div>
-            <div class="pizza__pe"><p><span class="rotulo apoio">Preço</span><span class="pizza__preco">R$ 44,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Adicionar Combo Clássico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
-          </li>
-          <li class="pizza" data-id="combo-cheddar" data-tipo="combo" data-opcoes="||54.9" data-padrao="0">
-            <div class="pizza__foto">
-              <span class="selo rotulo">Combo</span>
-              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Combo Cheddar e Bacon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
-              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Combo Cheddar e Bacon"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Combo na bandeja, cheddar em destaque.</span></div></div>
-            </div>
-            <div class="pizza__info"><h4 class="subtitulo">Combo Cheddar e Bacon</h4><p class="corpo apoio">Cheddar e Bacon simples, batata com cheddar e bacon M e refrigerante lata.</p></div>
-            <div class="pizza__pe"><p><span class="rotulo apoio">Preço</span><span class="pizza__preco">R$ 54,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Adicionar Combo Cheddar e Bacon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
-          </li>
-          <li class="pizza" data-id="combo-frango" data-tipo="combo" data-opcoes="||46.9" data-padrao="0">
-            <div class="pizza__foto">
-              <span class="selo rotulo">Combo</span>
-              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Combo Frango"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
-              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Combo Frango"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Combo com o copo de ice tea suando.</span></div></div>
-            </div>
-            <div class="pizza__info"><h4 class="subtitulo">Combo Frango</h4><p class="corpo apoio">Frango Crocante simples, batata frita M e ice tea.</p></div>
-            <div class="pizza__pe"><p><span class="rotulo apoio">Preço</span><span class="pizza__preco">R$ 46,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Adicionar Combo Frango"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
-          </li>
-          <li class="pizza" data-id="combo-dupla" data-tipo="combo" data-opcoes="||84.9" data-padrao="0">
-            <div class="pizza__foto">
-              <span class="selo rotulo">Combo</span>
-              <button class="favorito" type="button" aria-pressed="false" aria-label="Favoritar Combo Dupla"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.1 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
-              <div class="reserva-foto" role="img" aria-label="Área reservada para a foto de Combo Dupla"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · 5:4</span><span class="corpo">Duas mãos pegando o combo ao mesmo tempo.</span></div></div>
-            </div>
-            <div class="pizza__info"><h4 class="subtitulo">Combo Dupla</h4><p class="corpo apoio">Dois Crosta Clássico simples, batata frita G e dois refrigerantes lata.</p></div>
-            <div class="pizza__pe"><p><span class="rotulo apoio">Preço</span><span class="pizza__preco">R$ 84,90</span></p><button class="adicionar" type="button" data-escolher aria-label="Adicionar Combo Dupla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
-          </li>
-          </ul>
-        </div>
       </div>
       <div class="painel" role="tabpanel" id="painel-bebidas" aria-labelledby="aba-bebidas">
         <div class="carrossel" id="refrigerantes">
@@ -1175,7 +1164,6 @@ dialog::backdrop{background:rgba(26,26,26,.55)}
 
 <!-- ======================= COMO FUNCIONA ======================= -->
 <section class="secao laranja" id="como-funciona" aria-labelledby="titulo-como">
-  <div class="fundo-foto" role="img" aria-label="Área reservada para a foto de fundo do bloco laranja"><div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · Fundo do bloco</span><span class="corpo">Imagem na lateral direita, depois da moto, se espalhando por trás do bloco e seguindo o laranja.</span></div></div>
   <div class="dentro">
     <h2 class="titulo" id="titulo-como">Pediu, acompanhou, comeu.</h2>
     <div class="passos" id="passos">
@@ -1217,6 +1205,7 @@ dialog::backdrop{background:rgba(26,26,26,.55)}
         </svg><span class="passo__num" aria-hidden="true">3</span><h3 class="subtitulo">Acompanhe pelo WhatsApp</h3><p>A gente avisa quando entrar no forno e quando sair pra entrega.</p></li>
       </ol>
     </div>
+    <figure class="peca-pedido"><img src="imagens/do-pedido-a-mordida.webp" alt="Mãos segurando um refrigerante, uma fatia de pizza, um hambúrguer e uma batata da The Crosta, com o texto Do pedido à mordida" width="1200" height="1200" loading="lazy" decoding="async"></figure>
   </div>
 </section>
 
@@ -1227,9 +1216,7 @@ dialog::backdrop{background:rgba(26,26,26,.55)}
       <h2 class="titulo" id="titulo-casa">Tem coisa nova saindo do forno.</h2>
     </div>
     <div class="bento">
-      <div class="bento__a reserva-foto" role="img" aria-label="Área reservada para a foto da mesa cheia">
-        <div class="reserva-foto__rotulo"><span class="rotulo">Área de foto · Mesa cheia</span><span class="corpo">Galera dividindo uma grande, mãos puxando fatias, flash e grande-angular.</span></div>
-      </div>
+      <div class="bento__a bento__foto"><img src="imagens/mesa-cheia.jpg" alt="Amigos rindo e comendo pizza, hambúrguer e batata da The Crosta ao ar livre, com a caixa da pizza aberta" width="1200" height="1600" loading="lazy" decoding="async"></div>
       <article class="bento__pilar bento__combo" data-id="combo-do-dia" data-tipo="combo" data-nome="Combo do dia" data-ing="Calabresa grande + Coca-Cola 2L." data-opcoes="Calabresa grande + Coca-Cola 2L|8 fatias e 2 litros|69.9" data-padrao="0">
         <div class="reserva-foto" role="img" aria-label="Área reservada para foto da calabresa grande com a Coca-Cola 2L"><div class="reserva-foto__rotulo"><span class="rotulo">Foto · Calabresa + Coca 2L</span></div></div>
         <div class="bento__texto">
@@ -1631,6 +1618,19 @@ $$('.favorito').forEach(function(b){b.addEventListener('click',function(){
   })},{threshold:.12,rootMargin:'0px 0px -10% 0px'});
   todos.forEach(function(el){obs.observe(el)});
   requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.add('revela-pronto')})}); /* liga o fade só depois da primeira pintura */
+})();
+
+/* ---------- Vídeo da abertura: uma versão por tela, só baixa a certa ---------- */
+(function(){
+  var v=$('.abertura-video');if(!v)return;
+  var economia=navigator.connection&&navigator.connection.saveData;
+  if(reduz||economia)return; /* fica só a foto de capa, parada */
+  var base=window.matchMedia('(max-width:700px)').matches?'imagens/hero-mobile':'imagens/hero-desktop';
+  v.innerHTML='<source src="'+base+'.webm" type="video/webm"><source src="'+base+'.mp4" type="video/mp4">';
+  v.preload='auto';v.load();
+  v.addEventListener('playing',function(){v.classList.add('tocando')});
+  function toca(){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){if(es[0].isIntersecting)toca();else v.pause()}).observe($('#inicio'))}else toca();
 })();
 
 /* ---------- Pausa o que gira sem parar quando está fora da tela ---------- */
